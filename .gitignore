@@ -1,0 +1,17 @@
+node_modules/
+.expo/
+.env*
+*.jks
+*.keystore
+*.p12
+*.pem
+*.der
+*.apk
+*.aab
+*.idsig
+*.log
+*.bak
+android/local.properties
+android/out/
+dist/
+.DS_Store
