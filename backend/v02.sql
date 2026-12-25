@@ -80,7 +80,7 @@ begin
   select distinct on (m.owner) m.owner,m.body,m.from_admin,m.created as latest,o.company,
     coalesce(nullif(split_part(a.email,'@',1),''),'#'||left(m.owner::text,8)) as username,
     count(*) filter(where not m.from_admin and m.read_at is null) over (partition by m.owner) as unread
-  from support m left join partners o on o.uid=m.owner join auth.users a on a.id=m.owner
+  from support m left join partners o on o.uid=m.owner left join auth.users a on a.id=m.owner
   order by m.owner,m.id desc
  ) v),'[]'::jsonb);
  elsif op in ('chat','send','read') then

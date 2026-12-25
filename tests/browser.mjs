@@ -58,7 +58,7 @@ async function check(width,role){
    await click('.palettes .midnight')
    assert.equal(await p.locator('html').getAttribute('data-theme'),'midnight')
    await click('.nav .lang')
-   await p.getByText('Русский',{exact:true}).last().click()
+   await p.locator('.languageChoice').filter({hasText:'Русский'}).click()
    await p.waitForSelector('html[lang=ru]')
    await snap(width===393?'midnight':null)
    await click('.partnerLink')

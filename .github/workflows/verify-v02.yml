@@ -5,6 +5,18 @@ on:
 permissions:
   contents: write
 jobs:
+  database:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Verify permissions, reservations, reports and private messages
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres psql -v ON_ERROR_STOP=1 < tests/postgres.sql
+          node scripts/test-db.mjs | sudo -u postgres psql -v ON_ERROR_STOP=1
   browser:
     runs-on: ubuntu-24.04
     timeout-minutes: 12
