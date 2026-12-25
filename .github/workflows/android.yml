@@ -34,7 +34,7 @@ jobs:
           npm test
           npm run build
           git diff --exit-code -- web/app.js
-      - name: Check Expo SDK 59 Android preview
+      - name: Check Android preview
         working-directory: expo
         env:
           EXPO_NO_TELEMETRY: '1'
