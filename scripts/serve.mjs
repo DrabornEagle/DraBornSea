@@ -14,7 +14,7 @@ const types = {
 export function serve(port = 8088) {
   const server = createServer(async (req, res) => {
     const path = new URL(req.url, 'http://localhost').pathname.replace(/^\/DraBornSea\/?/, '/')
-    const file = resolve(root, '.' + (path === '/' ? '/index.html' : path))
+    const file = resolve(root, '.' + (path.endsWith('/') ? path + 'index.html' : path))
     if (!file.startsWith(root + '/') || !types[extname(file)]) return res.writeHead(404).end()
     try {
       const data = await readFile(file)

@@ -2,20 +2,20 @@
   <img src="web/icon.png" alt="DraBornSea" width="74">
   <h1>DraBornSea</h1>
   <p><b>Antalya’da bir sonraki rotanı bul.</b></p>
-  <p>Deniz, doğa, ulaşım ve konaklama · Türkçe · English · Русский</p>
-  <a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk"><img width="310" src="docs/android.svg" alt="DraBornSea Android APK indir"></a>
-  <p><b><a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk">Android APK indir · v0.2</a></b> &nbsp; · &nbsp; <b><a href="https://www.draborneagle.com/DraBornSea/">Web uygulamasını aç</a></b></p>
+  <p>10 kategori · 30 örnek ilan · Türkçe · English · Русский</p>
+  <a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.3/DraBornSea-v0.3.apk"><img width="310" src="docs/android.svg" alt="DraBornSea Android APK indir"></a>
+  <p><b><a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.3/DraBornSea-v0.3.apk">Android APK indir · v0.3</a></b> &nbsp; · &nbsp; <b><a href="https://www.draborneagle.com/DraBornSea/">Web uygulamasını aç</a></b></p>
 </div>
 
 ## Android APK indir
 
 | Sürüm | İndirme |
 | --- | --- |
-| **v0.2** · Android 8 ve üzeri · sürüm kodu **2** | [**DraBornSea-v0.2.apk**](https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk) |
-| Aynı imzalı dosyanın depodaki kopyası | [Doğrudan indir](https://github.com/DrabornEagle/DraBornSea/raw/refs/heads/main/releases/DraBornSea-v0.2.apk) |
+| **v0.3** · Android 8 ve üzeri · sürüm kodu **3** | [**DraBornSea-v0.3.apk**](https://github.com/DrabornEagle/DraBornSea/releases/download/v0.3/DraBornSea-v0.3.apk) |
+| Aynı imzalı dosyanın depodaki kopyası | [Doğrudan indir](https://github.com/DrabornEagle/DraBornSea/raw/refs/heads/main/releases/DraBornSea-v0.3.apk) |
 | Dosya doğrulama ve önceki sürümler | [SHA-256](releases/SHA256SUMS) · [Sürüm arşivi](https://github.com/DrabornEagle/DraBornSea/releases) |
 
-v0.1 yüklüyse APK’yı açıp **Güncelle** seçeneğini kullan. Uygulamayı kaldırmana gerek yok.
+v0.1 veya v0.2 yüklüyse APK’yı açıp **Güncelle** seçeneğini kullan. Uygulamayı kaldırmana gerek yok.
 
 [![DraBornSea ile Antalya’da deneyim ara](docs/desktop.jpg)](https://www.draborneagle.com/DraBornSea/)
 
@@ -27,26 +27,43 @@ v0.1 yüklüyse APK’yı açıp **Güncelle** seçeneğini kullan. Uygulamayı 
   <img src="docs/midnight.jpg" width="31%" alt="Gece teması ve Rusça arayüz">
 </p>
 
-- **Harita ve arama** ile Suluada, Kekova veya Phaselis gibi rotaları bul. Kalkış saatine, fiyata, uygun yerlere ve aile dostu seçeneklere göre filtrele.
-- **İşletme adına** dokunarak aynı işletmenin diğer aktivitelerine geç. İşletme sayfasını bağlantıyla paylaş.
-- **Seyahatlerim** bölümünden onay durumunu gör, yol tarifi al, rezervasyonu takvime ekle ve deneyimini değerlendir.
-- **Profilim** bölümünden Akdeniz, Gece veya Mercan görünümünü seç. Destek merkezinden yöneticiye yaz.
+<p align="center">
+  <img src="docs/results.jpg" width="31%" alt="Adrasan çıkışlı iki Suluada turunu karşılaştır">
+  <img src="docs/map.jpg" width="31%" alt="Antalya haritasında fiyatlar ve ilanlar">
+  <img src="docs/satellite.jpg" width="31%" alt="Uydu görünümünde bir kalkış noktası">
+</p>
+
+- **Kalkış Noktaları** bölümünde Kaleiçi, Kemer, Adrasan, Kaş ve diğer bölgeleri fotoğraflardan seç. Aramayı tarih, saat ve kişi sayısıyla daralt.
+- **Harita** ekranında Mapbox haritası ve uydu görünümü arasında geçiş yap. Fiyatın yanındaki mavi sayı aynı konumdaki ilan sayısını gösterir.
+- **İlan sahibinin adına** dokunarak diğer etkinliklerini gör ve sayfasını paylaş.
+- **Seyahatlerim** bölümünden onay durumunu gör, yol tarifi al, takvime ekle ve deneyimini değerlendir.
+- **Profilim** bölümünden Akdeniz, Gece veya Mercan temasını seç. Destek merkezinden yöneticiye yaz.
 
 Tekne turları · Dalış · ATV Safari · Jeep Safari · Yamaç paraşütü · Balık avı · Kamp · Havalimanı transferi · VIP araç · Otel
 
-> Örnek etiketli ilanlar deneme amaçlıdır. Fiyatlar, müsaitlik ve işletme adları temsilidir. Gerçek rezervasyon için oturum aç ve onaylı bir işletmenin yayımladığı seansı seç. Ödeme doğrudan işletmeye yapılır.
+> Örnek etiketli 30 ilan deneme amaçlıdır. Fotoğraflar, fiyatlar, adlar ve kontenjanlar temsilidir. Gerçek rezervasyon için oturum aç ve onaylı bir ilan sahibinin yayımladığı seansı seç. Ödeme doğrudan ilan sahibine yapılır.
 
-## İşletmeler ve yönetim
+## İlan Sahipleri ve yönetim
 
-**Profilim → İşletme başvurusu** yoluyla adını, telefonunu, hizmet bölgeni ve işletme tanıtımını gönder. Yönetici onayından sonra fotoğraf, rota, fiyat, tarih ve kontenjan ekleyebilirsin.
+**Profilim → İlan Başvurusu** yoluyla adını veya markanı, telefonunu, hizmet bölgeni ve tanıtımını gönder. Yönetici onayından sonra **İlan Paneli → İlan ekle** ile başlayabilirsin.
 
-| İşletme paneli | Yönetim paneli |
+1. Kategori, başlık, program, süre, dil ve koşulları belirle.
+2. Durakları ve buluşma tarifini yaz, haritadaki noktayı doğrula.
+3. En fazla beş fotoğraf ekle, kapağını seç ve fiyata dahil hizmetleri belirt.
+4. Tarih, saat, kapasite ve ücretle en fazla 120 seans planla.
+5. İlanı önizle ve yayımla.
+
+| İlan Paneli | Yönetim paneli |
 | --- | --- |
-| Kendi ilanlarını ve seanslarını düzenle | Başvuruları incele, işletme durumunu değiştir |
-| Rezervasyonları onayla, iptal et veya tamamla | Her işletmeye yüzde veya müşteri başına sabit TL belirle |
-| Gün, hafta ve ay bazında müşteri, ciro, komisyon ve net kazancı gör | Tüm işletmeleri birlikte veya ayrı ayrı incele |
+| Kendi ilanlarını ve seanslarını düzenle | Başvuruları incele, ilan yetkisini yönet |
+| Rezervasyonları onayla, iptal et veya tamamla | Yüzde veya müşteri başına sabit TL belirle |
+| Günlük, haftalık, aylık müşteri sayısı ve net kazancı gör | Tüm ilan sahiplerini birlikte veya ayrı ayrı incele |
 | Destek merkezinde yöneticiyle yazış | Mesajları yanıtla ve tanıtımları yönet |
 
 Raporlar Türkiye saatiyle hizmetin başladığı güne göre hazırlanır. Müşteri sayısı tamamlanan rezervasyonlardaki kişi toplamıdır. Komisyon değişikliği önceki rezervasyonların tutarlarını etkilemez.
+
+## Gizlilik
+
+[Gizlilik Politikası](https://www.draborneagle.com/DraBornSea/privacy/) · [Hesabımı sil](https://www.draborneagle.com/DraBornSea/account-deletion/) · [Google Play hazırlığı](docs/PLAY.md)
 
 [Web uygulaması](https://www.draborneagle.com/DraBornSea/) · [Sürüm notları](releases/NOTES.md) · [Geliştirici rehberi](docs/DEVELOPMENT.md) · [Kaynaklar](docs/CREDITS.md)

@@ -94,7 +94,7 @@ export const stateText = (s) =>
     confirmed: T('Onaylandı', 'Confirmed'),
     completed: T('Tamamlandı', 'Completed'),
     cancelled: T('İptal edildi', 'Cancelled'),
-    rejected: T('İşletme iptal etti', 'Cancelled by operator'),
+    rejected: T('İlan sahibi iptal etti', 'Cancelled by host'),
     trial: T('Deneme', 'Demo'),
   })[s]
 export const perks = () => ({
@@ -124,8 +124,8 @@ function historyEntry() {
   history.pushState({ sea: true }, '', location.href)
 }
 export function storefront(id) {
-  S.operator = id
-  page('operator')
+  S.host = id
+  page('host')
 }
 export function page(name, record = true) {
   if (record && name !== S.page) historyEntry()
@@ -188,7 +188,18 @@ export async function call(op, p = {}) {
   return data
 }
 export function explain(error) {
+  if (error.code === 'weak_password')
+    return T(
+      'Şifre kabul edilmedi. Daha uzun bir şifre ve farklı karakterler dene.',
+      'Password rejected. Try a longer password with varied characters.',
+      'Пароль отклонён. Попробуйте более длинный пароль с разными символами.',
+    )
   const dict = {
+    OPEN_REQUESTS: T(
+      'Bekleyen veya onaylanmış rezervasyon varken ilan ayrıntıları değiştirilemez.',
+      'You cannot edit offers with pending or confirmed bookings.',
+      'Нельзя изменить объявление с ожидающими или подтверждёнными бронями.',
+    ),
     MESSAGE: T('1–2000 karakter yaz.', 'Enter 1–2000 characters.', 'Введите от 1 до 2000 символов.'),
     'Invalid login credentials': T('E-posta veya şifre hatalı.', 'Incorrect email or password.'),
     'User already registered': T(
@@ -274,7 +285,9 @@ export async function refresh() {
 export function init(redraw) {
   draw = redraw
   let ref = new URL(location.href).searchParams.get('tur')
-  const company = new URL(location.href).searchParams.get('isletme')
+  const company =
+    new URL(location.href).searchParams.get('ilan-sahibi') ||
+    new URL(location.href).searchParams.get('isletme')
   if (ref || company) {
     S.page = 'home'
     put('city', true)
@@ -297,7 +310,7 @@ export function init(redraw) {
       S.thread = null
       stopLive()
       S.layers = S.user?.id ? [] : S.layers
-      if (!next && ['manage', 'support', 'business'].includes(S.page)) S.page = 'profile'
+      if (!next && ['manage', 'support', 'listing'].includes(S.page)) S.page = 'profile'
     }
     S.user = next
     draw()
@@ -327,7 +340,7 @@ export function init(redraw) {
   })
 }
 export function share(t) {
-  const url = site + (t.storefront ? '?isletme=' : '?tur=') + encodeURIComponent(t.id)
+  const url = site + (t.storefront ? '?ilan-sahibi=' : '?tur=') + encodeURIComponent(t.id)
   if (navigator.share) navigator.share({ title: title(t), url }).catch(() => {})
   else
     navigator.clipboard

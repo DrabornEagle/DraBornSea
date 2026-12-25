@@ -102,3 +102,56 @@ begin
  if not public.dsea_action('mine')->'sales' @> '[{"customers":3,"fees":187.5,"gross":500}]' then raise exception 'admin totals';end if;
 end $$;
 select 'passed' as partner_support_tests;
+do $$
+declare
+ host uuid:=gen_random_uuid(); other_host uuid:=gen_random_uuid(); guest uuid:=gen_random_uuid();
+ req jsonb; listed uuid; booked_slot uuid;
+begin
+ insert into dsea_private.partners(uid,company,phone,status) values(host,'Akdeniz','0000000000','active'),(other_host,'Toros','0000000000','active');
+ insert into dsea_private.test_photos values('dsea-photos',host::text||'/new-image.jpg');
+ req:=jsonb_build_object('title','Deniz turu','port','Kemer','kind','boat','route','Phaselis','info','Test listing','lang','TR',
+ 'lat',36.59,'lng',30.57,'minutes',210,'meeting','Rıhtım','included','Lunch','excluded','Photo','requirements','Bring towel',
+ 'perks',jsonb_build_array('meal'),'images',jsonb_build_array(host::text||'/new-image.jpg'),
+ 'slots',jsonb_build_array(jsonb_build_object('departure',now()+interval '2 days','price',1200,'capacity',6)));
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',guest,'role','authenticated')::text,true);
+ begin
+  perform public.dsea_action('create',req);
+  raise exception 'unapproved listing';
+ exception when raise_exception then if sqlerrm<>'FORBIDDEN' then raise; end if; end;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',host,'role','authenticated')::text,true);
+ listed:=(public.dsea_action('create',req)->>'id')::uuid;
+ select id into booked_slot from dsea_private.slots where tour=listed;
+ if booked_slot is null or not exists(select from jsonb_array_elements(public.dsea_catalog()) x where x->>'id'=listed::text and x->>'meeting'='Rıhtım' and x->>'included'='Lunch' and not (x?'owner_id')) then raise exception 'listing details';end if;
+ req:=req||jsonb_build_object('id',listed,'title','Değişiklik','kind','vip');
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',other_host,'role','authenticated')::text,true);
+ begin
+  perform public.dsea_action('edit_listing',req);
+  raise exception 'wrong owner';
+ exception when raise_exception then if sqlerrm<>'FORBIDDEN' then raise; end if; end;
+ begin
+  perform public.dsea_action('create',req);
+  raise exception 'wrong photo';
+ exception when raise_exception then if sqlerrm<>'PHOTOS' then raise; end if; end;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',host,'role','authenticated')::text,true);
+ perform public.dsea_action('edit_listing',req);
+ if not exists(select from dsea_private.tours where id=listed and title='Değişiklik' and kind='boat') or (select count(*) from dsea_private.slots where tour=listed)<>1 then raise exception 'changed inventory'; end if;
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',guest,'role','authenticated')::text,true);
+ perform public.dsea_action('book',jsonb_build_object('id',booked_slot,'name','Test User','phone','0000000000','quantity',1,'total',1200));
+ perform set_config('request.jwt.claims',jsonb_build_object('sub',host,'role','authenticated')::text,true);
+ begin
+  perform public.dsea_action('edit_listing',req);
+  raise exception 'active booking modified';
+ exception when raise_exception then if sqlerrm<>'OPEN_REQUESTS' then raise;end if;end;
+end $$;
+do $$ 
+begin
+ if has_table_privilege('anon','dsea_private.map_client','update')
+   or has_table_privilege('authenticated','dsea_private.map_client','insert')
+   or not has_function_privilege('anon','public.dsea_map_style()','execute')
+ then raise exception 'invalid map client grants';end if;
+ begin
+   insert into dsea_private.map_client(public_token) values('private-value');
+   raise exception 'expected public-only token check';
+ exception when check_violation then null; end;
+end $$;
+select 'passed' as listing_tests;

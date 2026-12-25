@@ -34,7 +34,7 @@ const periods = () => ({
   month: T('Aylık', 'Month', 'Месяц'),
 })
 
-function RevenueChart({ range, operator, fmt, onPick }) {
+function RevenueChart({ range, host, fmt, onPick }) {
   const [metric, select] = useState('net')
   const [active, setActive] = useState('')
   const metrics = {
@@ -44,7 +44,7 @@ function RevenueChart({ range, operator, fmt, onPick }) {
   }
   const points = []
   const days = S.mine.sales.filter(
-    (s) => (!operator || s.operator_id === operator) && s.day >= range.start && s.day < range.end,
+    (s) => (!host || s.operator_id === host) && s.day >= range.start && s.day < range.end,
   )
   for (let date = range.start; date < range.end && date <= day(); date = advance(date, 1))
     points.push(summarize(days, 'day', date))
@@ -122,17 +122,17 @@ export function Report({ company }) {
           </b>
         ) : (
           <small>
-            {partners.length} {T('işletme', 'operators', 'компаний')}
+            {partners.length} {T('ilan sahibi', 'hosts', 'компаний')}
           </small>
         )}
       </div>
       {!company && (
         <select
-          aria-label={T('İşletme', 'Operator', 'Организатор')}
+          aria-label={T('İlan sahibi', 'Host', 'Организатор')}
           value={id}
           onChange={(e) => select(e.target.value)}
         >
-          <option value="">{T('Tüm işletmeler', 'All operators', 'Все компании')}</option>
+          <option value="">{T('Tüm ilan sahipleri', 'All hosts', 'Все компании')}</option>
           {partners.map((o) => (
             <option key={o.public_id} value={o.public_id}>
               {o.company} · {o.region || o.public_id.slice(0, 5)}
@@ -195,7 +195,7 @@ export function Report({ company }) {
           </div>
         ))}
         <div class="net">
-          <small>{T('İşletme net kazancı', 'Operator net earnings', 'Доход после комиссии')}</small>
+          <small>{T('İlan net kazancı', 'Host net earnings', 'Доход после комиссии')}</small>
           <strong>{money(r.net)}</strong>
         </div>
       </div>
@@ -203,7 +203,7 @@ export function Report({ company }) {
         <RevenueChart
           key={r.start + period + id}
           range={r}
-          operator={company?.public_id || id}
+          host={company?.public_id || id}
           fmt={fmt}
           onPick={(d) => {
             choose('day')
@@ -225,7 +225,7 @@ export function Report({ company }) {
       )}
       {!company && !id && partners.length > 0 && (
         <div class="breakdown">
-          <h4>{T('İşletme bazında', 'By operator', 'По компаниям')}</h4>
+          <h4>{T('İlan sahibine göre', 'By host', 'По компаниям')}</h4>
           {partners.map((o) => {
             const item = summarize(sales, period, date, o.public_id)
             return (
@@ -287,7 +287,7 @@ function Settings({ o }) {
         )}
       </div>
       <label>
-        {T('İşletme durumu', 'Account status', 'Статус компании')}
+        {T('İlan yetkisi', 'Account status', 'Статус компании')}
         <select value={status} onChange={(e) => change(e.target.value)}>
           {Object.entries(states()).map(([k, v]) => (
             <option value={k}>{v}</option>
@@ -337,12 +337,12 @@ function Settings({ o }) {
   )
 }
 export function Manage() {
-  const [tab, show] = useState('operators'),
+  const [tab, show] = useState('hosts'),
     [q, search] = useState(''),
     [status, filter] = useState('')
   if (!S.mine.admin) return null
   const { partners, campaigns } = S.mine
-  const operators = partners.filter(
+  const hosts = partners.filter(
     (o) =>
       (!status || o.status === status) &&
       normalize([o.company, o.region, o.phone].join(' ')).includes(normalize(q)),
@@ -359,7 +359,7 @@ export function Manage() {
             <button
               class={status === k ? 'chosen' : ''}
               onClick={() => {
-                show('operators')
+                show('hosts')
                 filter(status === k ? '' : k)
                 search('')
                 document.getElementById('companies')?.scrollIntoView({ behavior: 'smooth' })
@@ -374,14 +374,14 @@ export function Manage() {
       <SupportButton />
       <Report />
       <div id="companies" class="periods">
-        <button class={tab === 'operators' ? 'active' : ''} onClick={() => show('operators')}>
-          {T('İşletmeler', 'Operators')}
+        <button class={tab === 'hosts' ? 'active' : ''} onClick={() => show('hosts')}>
+          {T('İlan Sahipleri', 'Hosts')}
         </button>
         <button class={tab === 'promo' ? 'active' : ''} onClick={() => show('promo')}>
           {T('Tanıtımlar', 'Promotions', 'Продвижение')}
         </button>
       </div>
-      {tab === 'operators' ? (
+      {tab === 'hosts' ? (
         <>
           <input
             type="search"
@@ -400,7 +400,7 @@ export function Manage() {
               </button>
             ))}
           </div>
-          {!operators.length && (
+          {!hosts.length && (
             <div class="empty panel">
               <Store />
               <h3>
@@ -417,7 +417,7 @@ export function Manage() {
               </p>
             </div>
           )}
-          {operators.map((o) => (
+          {hosts.map((o) => (
             <Settings key={[o.uid, o.status, o.rate, o.flat_fee, o.fee_mode].join(':')} o={o} />
           ))}
         </>

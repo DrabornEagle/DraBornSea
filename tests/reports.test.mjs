@@ -21,7 +21,7 @@ test('periods are Turkish service dates, Monday through Sunday and calendar mont
   assert.equal(windowFor('month', '2028-02-29').end, '2028-03-01')
   assert.equal(day('2026-12-31T21:15:00Z'), '2027-01-01')
 })
-test('per-operator filters, net, guests and empty days', () => {
+test('per-host filters, net, guests and empty days', () => {
   assert.equal(summarize(rows, 'day', '2026-12-27', 'a').customers, 0)
   assert.equal(summarize(rows, 'day', '2026-12-21', 'a').customers, 2)
   assert.equal(summarize(rows, 'week', '2026-12-27').net, 4470.5)
@@ -29,9 +29,9 @@ test('per-operator filters, net, guests and empty days', () => {
   assert.equal(summarize(rows, 'month', '2026-12-20').customers, 7)
   assert.equal(summarize(rows, 'month', '2026-12-20').orders, 3)
 })
-test('operator and Cyrillic search', () => {
+test('host and Cyrillic search', () => {
   const seed = samples()
-  assert.equal(new Set(seed.map((o) => o.operator_id)).size, 5)
+  assert.equal(new Set(seed.map((o) => o.operator_id)).size, 9)
   assert.equal(match(seed, { ...defaults(), q: 'Сулуада' })[0].port, 'Adrasan')
   assert.equal(match(seed, { ...defaults(), q: 'Mavi Pruva' }).length, 2)
 })

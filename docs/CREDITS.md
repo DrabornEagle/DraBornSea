@@ -1,6 +1,6 @@
 # Görsel ve yazılım kaynakları
 
-Uygulama ikonu, ana gulet görseli ve dokuz örnek sahne DraBornSea için yapay zekâyla üretildi. Örnek görseller gerçek bir işletmeye veya tekneye dair kanıt oluşturmaz.
+DraBornSea ikonu, ana sahil fotoğrafları ve örnek rotaların görselleri yapay zekâyla üretildi. v0.3 sürümündeki bay, port0–8, route0–8 ve service0–8 görselleri Antalya bölgesini temsil eder. Fotoğraflar gerçek ilan sahibini, tekneyi veya hizmet kalitesini doğrulamaz.
 
 Aşağıdaki temsilî fotoğraflar [Unsplash lisansı](https://unsplash.com/license) kapsamında kullanıldı.
 
@@ -15,4 +15,4 @@ Aşağıdaki temsilî fotoğraflar [Unsplash lisansı](https://unsplash.com/lice
 | water.webp | [Su altı](https://images.unsplash.com/photo-1530053969600-caed2596d242) |
 | road.webp | [Yol](https://images.unsplash.com/photo-1469854523086-cc02fe5d8800) |
 
-Harita verileri © [OpenStreetMap katkıda bulunanlar](https://www.openstreetmap.org/copyright). Harita katmanı [Leaflet](../web/LEAFLET-LICENSE.txt) ile yüklenir. Yazı tipi [Plus Jakarta Sans](../web/FONT-LICENSE.txt). Simgeler [Lucide](https://lucide.dev/license). Arayüz [Preact](https://preactjs.com/), hesap ve veri erişimi [Supabase](https://supabase.com/) kullanır.
+Harita katmanları © [Mapbox](https://www.mapbox.com/about/maps/), uydu verileri © Maxar, harita verileri © [OpenStreetMap katkıda bulunanlar](https://www.openstreetmap.org/copyright). Harita katmanı [Leaflet](../web/LEAFLET-LICENSE.txt) ile yüklenir. Yazı tipi [Plus Jakarta Sans](../web/FONT-LICENSE.txt). Simgeler [Lucide](https://lucide.dev/license). Arayüz [Preact](https://preactjs.com/), hesap ve veri erişimi [Supabase](https://supabase.com/) kullanır.

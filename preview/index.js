@@ -44,7 +44,7 @@ function Preview() {
           setSupportMultipleWindows={false}
           onShouldStartLoadWithRequest={({ url }) => {
             if (url.startsWith(origin)) return true
-            if (/^(https:\/\/|tel:)/.test(url)) Linking.openURL(url).catch(() => {})
+            if (/^(https:\/\/|mailto:|tel:)/.test(url)) Linking.openURL(url).catch(() => {})
             return false
           }}
         />

@@ -27,7 +27,7 @@ test('TR date conversion, including midnight and year rollover', () => {
 test('10 categories with illustrative offers only', () => {
   assert.equal(new Set(tours.map((t) => t.kind)).size, 10)
   assert.equal(filtered({ onlyLive: true }).length, 0)
-  assert.equal(filtered({}).length, 14)
+  assert.equal(filtered({}).length, 30)
 })
 test('all filters evaluate the same slot, not separate days', () => {
   const f = {
@@ -52,7 +52,7 @@ test('price and rating sort, closed departures, missing rating', () => {
   assert.equal(filtered({ sort: 'high' })[0].stars, 5)
   assert.deepEqual(match([{ ...tours[0], slots: [{ ...tours[0].slots[0], left: 0 }] }], defaults(), now), [])
 })
-test('operator schedule caps, duplicates and past times', () => {
+test('host schedule caps, duplicates and past times', () => {
   let slots = schedule(d, '06:00, 09:00, 09:00, 13:00', 2, 1250, 12, now)
   assert.equal(slots.length, 5)
   assert.equal(slots[0].departure, at(d, '09:00'))
@@ -68,4 +68,20 @@ test('transfer pricing, overlap and stale location', () => {
   assert.ok(!conflict([{ departure: at(d, '10:00'), minutes: 30, state: 'confirmed' }], s, 60))
   assert.ok(!conflict([{ departure: s.departure, minutes: 60, state: 'cancelled' }], s, 60))
   assert.ok(!fresh({ seen: new Date(Date.now() - 151000).toISOString() }))
+})
+test('departure points, detailed examples and photos are usable in all languages', async () => {
+  const { portPictures, ports } = await import('../src/core.mjs')
+  const { existsSync } = await import('node:fs')
+  for (const port of Object.keys(portPictures)) assert.ok(filtered({ port }).length)
+  assert.equal(filtered({ q: 'Suluada' }).length, 2)
+  assert.equal(filtered({ q: 'rafting' })[0].port, 'Belek')
+  assert.equal(filtered({ q: 'каяке' })[0].port, 'Üçağız')
+  assert.equal(filtered({ q: 'Özel yat' })[0].port, 'Kemer')
+  assert.ok(filtered({ port: 'Adrasan', time: '08:00' }).some((x) => x.title.includes('Şnorkel')))
+  for (const t of tours) {
+    assert.ok(ports[t.port] && t.operator_id && t.company && t.english && t.russian && t.info && t.ru)
+    assert.ok(t.images.length >= 2 && t.images.length <= 5)
+    for (const img of t.images)
+      assert.ok(existsSync(new URL('../web/img/' + img + '.webp', import.meta.url)), img)
+  }
 })

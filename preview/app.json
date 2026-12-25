@@ -2,11 +2,11 @@
   "expo": {
     "name": "DraBornSea",
     "slug": "drabornsea",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "orientation": "portrait",
     "userInterfaceStyle": "light",
     "icon": "./icon.png",
-    "android": { "package": "com.draborneagle.drabornsea", "versionCode": 2 },
+    "android": { "package": "com.draborneagle.drabornsea", "versionCode": 3 },
     "platforms": ["android"]
   }
 }

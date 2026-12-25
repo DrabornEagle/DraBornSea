@@ -13,9 +13,9 @@ export function windowFor(period, anchor = day()) {
   }
   return { start: anchor, end: advance(anchor, 1) }
 }
-export function summarize(sales, period, anchor, operator = '') {
+export function summarize(sales, period, anchor, host = '') {
   const { start, end } = windowFor(period, anchor)
-  const rows = sales.filter((r) => (!operator || r.operator_id === operator) && r.day >= start && r.day < end)
+  const rows = sales.filter((r) => (!host || r.operator_id === host) && r.day >= start && r.day < end)
   const totals = { orders: 0, customers: 0, gross: 0, fees: 0 }
   for (const row of rows) for (const k of Object.keys(totals)) totals[k] += Number(row[k])
   totals.fees = Math.round(totals.fees * 100) / 100

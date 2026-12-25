@@ -1,9 +1,10 @@
+import { site } from './config.mjs'
 import { Report } from './dashboard.jsx'
 export { Manage } from './dashboard.jsx'
 import { SupportButton, openSupport } from './support.jsx'
 import { liked, trips, all, storefront } from './store.mjs'
 import { Palette, MessagesSquare, ChevronLeft, ArrowUpRight, Ticket, Sun, Moon, Sunset } from 'lucide-preact'
-import { useState, useRef } from 'preact/hooks'
+import { useState } from 'preact/hooks'
 import {
   S,
   T,
@@ -15,27 +16,28 @@ import {
   refresh,
   call,
   money,
+  explain,
   when,
   perks,
   put,
   draw,
   toast,
-  upload,
   photo,
   live,
   stopLive,
   stateText,
 } from './store.mjs'
-import { day, advance, schedule, ports } from './core.mjs'
-import { categories, Pills, SeaMap, Dialog, languageButton } from './ui.jsx'
+import { Dialog, languageButton } from './ui.jsx'
 import { confirm } from './booking.jsx'
 import {
   Store,
   ShieldCheck,
+  Trash2,
+  ExternalLink,
   Check,
   ChevronRight,
   Plus,
-  ImagePlus,
+  PencilLine,
   Clock3,
   LogOut,
   Phone,
@@ -106,13 +108,16 @@ export function Auth() {
           <input
             type="password"
             name="password"
-            minLength={create ? 8 : 1}
+            minLength={6}
             maxLength="128"
             autoComplete={create ? 'new-password' : 'current-password'}
-            placeholder={create ? T('En az 8 karakter', '8 characters minimum') : '••••••••'}
+            placeholder={T('En az 6 karakter', '6 characters minimum')}
             required
           />
         </label>
+        <a href={site + 'privacy/'} target="_blank" rel="noopener" class="link">
+          <Shield /> {policyLabel()} <ExternalLink />
+        </a>
         <button class="primary" disabled={S.busy}>
           {create ? T('Kayıt ol', 'Register') : T('Giriş yap', 'Sign in')} <ArrowRight />
         </button>
@@ -141,7 +146,7 @@ export function Profile() {
     midnight: [Moon, T('Gece', 'Midnight', 'Ночь')],
     coral: [Sunset, T('Mercan', 'Coral', 'Коралл')],
   }
-  const business = S.mine.partner
+  const owner = S.mine.partner
   return (
     <div class="profilePage">
       <section class="passport">
@@ -197,18 +202,18 @@ export function Profile() {
             <ChevronRight />
           </button>
         )}
-        <button class="partnerLink" onClick={() => page('business')}>
+        <button class="partnerLink" onClick={() => page('listing')}>
           <span>
             <Store />
           </span>
           <div>
             <b>
-              {business
-                ? T('İşletme paneli', 'Operator centre')
-                : T('İşletme başvurusu', 'Operator application', 'Заявка организатора')}
+              {owner
+                ? T('İlan Paneli', 'Listing panel')
+                : T('İlan Başvurusu', 'Listing application', 'Заявка организатора')}
             </b>
             <small>
-              {business?.company ||
+              {owner?.company ||
                 T('Tur ve aktivitelerini yayımla', 'Publish your activities', 'Разместите свои туры')}
             </small>
           </div>
@@ -248,7 +253,7 @@ export function Profile() {
       <div class="menu settings">
         <button onClick={() => page('directory')}>
           <Store />
-          <b>{T('İşletmeler', 'Operators')}</b>
+          <b>{T('İlan Sahipleri', 'Hosts')}</b>
           <ChevronRight />
         </button>
         <button onClick={() => sheet('language')}>
@@ -259,7 +264,12 @@ export function Profile() {
         </button>
         <button onClick={() => sheet('privacy')}>
           <Shield />
-          <b>{T('Gizlilik ve yardım', 'Privacy & support')}</b>
+          <b>{policyLabel()}</b>
+          <ChevronRight />
+        </button>
+        <button class="deleteAccount" onClick={() => sheet('erase')}>
+          <Trash2 />
+          <b>{deleteLabel()}</b>
           <ChevronRight />
         </button>
         {S.user && (
@@ -282,45 +292,163 @@ export function Profile() {
     </div>
   )
 }
+const policyLabel = () => T('Gizlilik Politikası', 'Privacy Policy', 'Политика конфиденциальности')
+const deleteLabel = () => T('Hesabımı sil', 'Delete my account', 'Удалить аккаунт')
+const deleteMail =
+  'mailto:draborneagle@gmail.com?subject=DraBornSea%20hesap%20silme%20talebi&body=DraBornSea%20hesab%C4%B1m%C4%B1n%20ve%20ili%C5%9Fkili%20ki%C5%9Fisel%20verilerimin%20silinmesini%20istiyorum.%20Bu%20iletiyi%20kay%C4%B1tl%C4%B1%20e-posta%20adresimden%20g%C3%B6nderiyorum.'
 export function Privacy() {
+  const [ask, setAsk] = useState(false)
   return (
-    <Dialog label={T('Gizlilik ve yardım', 'Privacy & support')}>
-      <div class="pad stack">
+    <Dialog label={policyLabel()}>
+      <div class="pad stack privacyBox">
+        <h3>DraBornSea · DrabornEagle</h3>
         <p>
           {T(
-            'Misafir favorileri ve deneme kayıtları bu cihazda saklanır. Hesapla giriş yaptığında gerçek rezervasyonlar ve hesap favorileri Supabase üzerinden eşitlenir. E-posta ile oturum hizmeti DraBornDubai ile ortaktır.',
-            'Guest favourites and demos stay on this device. Account favourites and real reservations sync with Supabase. Email authentication is shared with DraBornDubai.',
+            'Misafir favorileri ve denemeler cihazında kalır. Hesapla kaydedilen bilgiler Supabase üzerinden eşitlenir. Giriş hizmeti DraBornDubai ile ortaktır.',
+            'Guest favourites and demos stay on your device. Supabase syncs account data. Authentication is shared with DraBornDubai.',
+            'Избранное гостя и примеры хранятся на устройстве. Данные аккаунта синхронизируются через Supabase. Вход общий с DraBornDubai.',
           )}
         </p>
         <p>
           {T(
-            'Ad, telefon ve talep bilgilerini seçtiğin işletme görür. Tur fotoğrafları ve yorumlar herkese açıktır. İşletmenin isteğe bağlı konum paylaşımı açıkken teknenin konumu haritada herkese görünür. Harita OpenStreetMap üzerinden yüklenir.',
-            'The selected operator receives your name, phone and request. Photos, reviews and optional boat positions are public. Maps load from OpenStreetMap.',
+            'İlan sahibi adını, telefonunu ve rezervasyon ayrıntılarını alır. İlan görselleri, buluşma noktası, yorumlar ve isteğe bağlı canlı tekne konumu herkese açıktır. Destek mesajlarını yönetici görür.',
+            'Your host sees your name, phone and booking details. Photos, meeting points, reviews and optional live boat locations are public. Support messages go to the admin.',
+            'Организатор видит имя, телефон и детали брони. Фото, точки встречи, отзывы и включённая геолокация судна общедоступны. Сообщения видит администратор.',
           )}
         </p>
         <p>
           {T(
-            'Rezervasyonu Seyahatlerim’den takip et. Uygulamada kart bilgisi alınmaz. Hesap ve veri silme taleplerin, şikâyetlerin ve destek için bize yaz.',
-            'Track reservations in My trips. No card details are collected. Contact us for deletion, reports and support.',
+            'Mapbox, açtığın haritanın bölge ve yakınlaştırma bilgilerini ve IP adresini alabilir. Haritaya bakmak için konum izni gerekmez.',
+            'Mapbox may receive the map area, zoom and IP address. No location permission is needed to browse.',
+            'Mapbox может получить область карты, масштаб и IP-адрес. Для просмотра разрешение на геолокацию не нужно.',
           )}
         </p>
-        <p>
-          {T(
-            'Destek mesajların ve hesap adın yönetici tarafından görülebilir.',
-            'The administrator can see your support messages and username.',
-            'Администратор видит ваши сообщения в поддержку и имя аккаунта.',
-          )}
-        </p>
+        <a class="primary" href={site + 'privacy/'} target="_blank" rel="noopener">
+          {T('Tam metni aç', 'Read full policy (TR)', 'Полный текст (TR)')} <ExternalLink />
+        </a>
+        <button class="soft" onClick={() => sheet('erase')}>
+          <Trash2 />
+          {deleteLabel()}
+        </button>
         <SupportButton />
-        <a class="link" href="mailto:support@draborneagle.com?subject=DraBornSea">
+        <a class="link" href="mailto:draborneagle@gmail.com?subject=DraBornSea">
           <Mail />
-          support@draborneagle.com
+          draborneagle@gmail.com
+        </a>
+        <button
+          type="button"
+          class="subtle"
+          onClick={() => {
+            if (!ask) return setAsk(true)
+            S.trials = []
+            S.guest = []
+            put('trials', [])
+            put('saved', [])
+            setAsk(false)
+            toast(T('Cihaz kayıtları temizlendi.', 'Device data cleared.', 'Локальные данные удалены.'))
+          }}
+        >
+          {ask
+            ? T(
+                'Misafir kayıtlarını temizlemeyi onayla',
+                'Confirm clearing guest data',
+                'Подтвердить удаление локальных данных',
+              )
+            : T(
+                'Cihazdaki denemeleri ve favorileri temizle',
+                'Clear local demos and guest favourites',
+                'Очистить примеры и избранное гостя',
+              )}
+        </button>
+      </div>
+    </Dialog>
+  )
+}
+export function Erase() {
+  const [agree, accept] = useState(false),
+    [sent, success] = useState(false)
+  return (
+    <Dialog label={deleteLabel()}>
+      <div class="pad stack privacyBox">
+        <h3>
+          {T(
+            'Hesap ve veri silme talebi',
+            'Account and data deletion request',
+            'Запрос на удаление данных и аккаунта',
+          )}
+        </h3>
+        <p>
+          {T(
+            'Yönetici hesap sahipliğini doğruladıktan sonra hesabını, favorilerini, mesajlarını, rezervasyonlarını, yorumlarını ve varsa ilan bilgilerini ve fotoğraflarını kalıcı olarak siler. Yasal nedenle saklanması gereken kayıtlar bu süre boyunca korunabilir.',
+            'After verification the admin permanently removes your account, favourites, messages, bookings, reviews, listings and photos. Records subject to a legal obligation may be kept as required.',
+            'После проверки администратор навсегда удалит аккаунт, избранное, сообщения, бронирования, отзывы, объявления и фото. Обязательные по закону записи могут храниться в установленный срок.',
+          )}
+        </p>
+        <p>
+          {T(
+            'Talep DraBornSea içindir. DraBornDubai ile ortak kullandığın girişin kapsamını silme öncesi doğrularız. Şifreni paylaşma.',
+            'This request covers DraBornSea. We verify the scope of your shared DraBornDubai sign-in before removal. Do not send your password.',
+            'Запрос касается DraBornSea. Перед удалением уточним, затрагивает ли оно общий вход с DraBornDubai. Не сообщайте пароль.',
+          )}
+        </p>
+        {S.user &&
+          !S.mine.admin &&
+          (sent ? (
+            <p class="notice" role="status">
+              {T(
+                'Talebin yöneticiye iletildi. Yanıtı Destek merkezinden takip edebilirsin.',
+                'Request sent. Check Support for updates.',
+                'Запрос отправлен. Ответ появится в поддержке.',
+              )}
+            </p>
+          ) : (
+            <form
+              class="stack"
+              onSubmit={(e) => {
+                e.preventDefault()
+                if (!agree || S.busy) return
+                action(async () => {
+                  await call('send', {
+                    body: 'DraBornSea hesabımın ve ilişkili kişisel verilerimin kalıcı olarak silinmesini talep ediyorum.',
+                  })
+                  success(true)
+                  await refresh()
+                })
+              }}
+            >
+              <label class="agree">
+                <input type="checkbox" required checked={agree} onChange={(e) => accept(e.target.checked)} />
+                {T(
+                  'DraBornSea hesabımın ve verilerimin kalıcı olarak silinmesini istiyorum.',
+                  'I request permanent deletion of my DraBornSea account and data.',
+                  'Прошу навсегда удалить мой аккаунт DraBornSea и данные.',
+                )}
+              </label>
+              <button class="primary deleteRequest" disabled={S.busy || !agree}>
+                {T('Silme talebini yöneticiye gönder', 'Send deletion request', 'Отправить запрос')}
+              </button>
+            </form>
+          ))}
+        <p>
+          {T(
+            'E-postayla başvurmak için kayıtlı adresinden “DraBornSea hesap silme talebi” konusuyla yaz.',
+            'To request by email, send “DraBornSea account deletion” from your registered address.',
+            'Для запроса по электронной почте напишите с адреса аккаунта с темой «Удаление аккаунта DraBornSea».',
+          )}
+        </p>
+        <a class="soft" href={deleteMail}>
+          <Mail />
+          draborneagle@gmail.com
+        </a>
+        <a class="link" href={site + 'account-deletion/'} target="_blank" rel="noopener">
+          {T('Silme adımlarını oku', 'Read deletion steps (TR)', 'Инструкции (TR)')}
+          <ExternalLink />
         </a>
       </div>
     </Dialog>
   )
 }
-export function Business() {
+export function ListingPanel() {
   const [tab, set] = useState('sales')
   const { partner: o, owned, inbox } = S.mine
   return (
@@ -336,8 +464,8 @@ export function Business() {
         </span>
         <h1>
           {!o
-            ? T('İşletme başvurusu', 'Operator application', 'Заявка организатора')
-            : T('İşletme paneli', 'Operator centre')}
+            ? T('İlan Başvurusu', 'Listing application', 'Заявка организатора')
+            : T('İlan Paneli', 'Listing panel')}
         </h1>
       </div>
       {!o ? (
@@ -348,10 +476,10 @@ export function Business() {
             action(() => change('apply', v))
           }}
         >
-          <h3>{T('İşletmeni kaydet', 'Register your business', 'Регистрация компании')}</h3>
+          <h3>{T('İlan sahibi ol', 'Become a host', 'Регистрация компании')}</h3>
           <p>
             {T(
-              'Yönetici onayından sonra ilan ve seans ekleyebilirsin. İşletme adı, bölge ve tanıtım herkese, telefonun ise rezervasyon yapan müşterilere gösterilir.',
+              'Yönetici onayından sonra ilan ve seans ekleyebilirsin. İlan sahibinin adı veya marka, bölge ve tanıtım herkese, telefonun ise rezervasyon yapan müşterilere gösterilir.',
               'Once approved, add listings and time slots. Your name, area and description are public. Only customers who book see your phone number.',
               'После одобрения добавляйте туры и сеансы. Название, регион и описание публичны. Телефон виден клиентам после бронирования.',
             )}
@@ -368,11 +496,11 @@ export function Business() {
           ) : (
             <>
               <label>
-                {T('İşletme adı', 'Business name', 'Название компании')}
+                {T('İlan sahibinin adı veya marka', 'Host name or brand', 'Название компании')}
                 <input name="company" minLength="2" maxLength="80" required />
               </label>
               <label>
-                {T('İşletme telefonu', 'Business phone', 'Телефон компании')}
+                {T('İletişim telefonu', 'Contact phone', 'Телефон компании')}
                 <input
                   pattern="[+0-9 \(\)\-]{8,24}"
                   type="tel"
@@ -387,7 +515,7 @@ export function Business() {
                 <input name="region" required minLength="2" maxLength="80" placeholder="Kaş, Antalya" />
               </label>
               <label>
-                {T('İşletme tanıtımı', 'Business description', 'Описание компании')}
+                {T('İlan sahibi hakkında', 'About the host', 'Описание компании')}
                 <textarea required minLength="10" maxLength="600" rows="4" name="about" />
               </label>
               <button class="primary" disabled={S.busy}>
@@ -402,8 +530,8 @@ export function Business() {
           {o.status === 'pending'
             ? T('Başvurun inceleniyor.', 'Application under review.', 'Заявка на рассмотрении.')
             : T(
-                'İşletmen pasif. Destekle iletişime geç.',
-                'Your business is suspended. Contact support.',
+                'İlan yetkin pasif. Destekle iletişime geç.',
+                'Your posting access is suspended. Contact support.',
                 'Работа компании приостановлена. Обратитесь в поддержку.',
               )}
         </p>
@@ -414,6 +542,8 @@ export function Business() {
             <button
               class="primary"
               onClick={() => {
+                set('tours')
+                S.modify = null
                 S.edit = null
                 sheet('create')
               }}
@@ -424,7 +554,7 @@ export function Business() {
           </div>
           {all().some((t) => t.operator_id === o.public_id) && (
             <button class="link" onClick={() => storefront(o.public_id)}>
-              {T('İşletme sayfam', 'Public profile', 'Страница компании')} <ArrowUpRight />
+              {T('İlan sayfam', 'Public profile', 'Страница компании')} <ArrowUpRight />
             </button>
           )}
           <Report company={o} />
@@ -521,6 +651,20 @@ export function Business() {
                     <button
                       class="soft"
                       onClick={() => {
+                        if (inbox.some((b) => b.tour === t.id && ['pending', 'confirmed'].includes(b.state)))
+                          return toast(explain(Error('OPEN_REQUESTS')))
+                        S.modify = t
+                        S.edit = null
+                        sheet('create')
+                      }}
+                    >
+                      <PencilLine />
+                      {T('İlanı düzenle', 'Edit listing', 'Редактировать')}
+                    </button>
+                    <button
+                      class="soft"
+                      onClick={() => {
+                        S.modify = null
                         S.edit = t
                         sheet('create')
                       }}
@@ -629,239 +773,7 @@ export function GPS() {
     </Dialog>
   )
 }
-export function Create() {
-  const [point, setPoint] = useState(ports['Adrasan']),
-    [features, set] = useState([]),
-    [images, setImages] = useState([]),
-    [kind, choose] = useState('boat')
-  const editing = S.edit
-  const cache = useRef(new Map())
-  const submit = (e) => {
-    const v = data(e),
-      files = Array.from(e.currentTarget.elements.images?.files || [])
-    action(async () => {
-      const slots = schedule(v.from, v.times, +v.days, +v.price, +v.capacity)
-      if (editing) return change('add_slots', { id: editing.id, slots }, true)
-      if (files.length < 1 || files.length > 5) throw Error('PHOTOS')
-      const paths = []
-      for (const f of files) {
-        if (!cache.current.has(f)) cache.current.set(f, await upload(f))
-        paths.push(cache.current.get(f))
-      }
-      await change(
-        'create',
-        {
-          ...v,
-          images: paths,
-          kind,
-          lat: point[0],
-          lng: point[1],
-          slots,
-          perks: features,
-          transfer: features.includes('transfer') ? Number(v.transfer) : 0,
-        },
-        true,
-      )
-    })
-  }
-  return (
-    <Dialog
-      label={
-        editing
-          ? T('Seans ekle', 'Add slots', 'Добавить сеансы')
-          : T('Yeni ilan', 'New listing', 'Новое предложение')
-      }
-    >
-      <form onSubmit={submit} class="pad stack">
-        {editing ? (
-          <h3>{editing.title}</h3>
-        ) : (
-          <>
-            <label>
-              {T('Kategori', 'Category', 'Категория')}
-              <select value={kind} onChange={(e) => choose(e.target.value)}>
-                {Object.entries(categories())
-                  .slice(1)
-                  .map(([k, v]) => (
-                    <option value={k}>{v[1]}</option>
-                  ))}
-              </select>
-            </label>
-            <label>
-              {T('İlan başlığı', 'Listing title', 'Заголовок')}
-              <input
-                name="title"
-                required
-                minLength="3"
-                maxLength="90"
-                placeholder={T(
-                  'Örn. Suluada tekne turu',
-                  'E.g. Suluada boat tour',
-                  'Например, круиз на Сулуаду',
-                )}
-              />
-            </label>
-            <label>
-              {T('Kalkış / buluşma bölgesi', 'Departure / meeting point', 'Место отправления')}
-              <input
-                list="ports"
-                name="port"
-                required
-                minLength="2"
-                maxLength="80"
-                placeholder="Adrasan"
-                onInput={(e) => {
-                  if (Object.hasOwn(ports, e.target.value)) setPoint(ports[e.target.value])
-                }}
-              />
-              <datalist id="ports">
-                {Object.keys(ports).map((x) => (
-                  <option value={x} />
-                ))}
-              </datalist>
-            </label>
-            <p>
-              {T(
-                'Buluşma noktasını haritaya dokunarak işaretle.',
-                'Tap the meeting point on the map.',
-                'Укажите место встречи на карте.',
-              )}
-            </p>
-            <SeaMap point={point} change={setPoint} />
-            <div class="two">
-              {[T('Enlem', 'Latitude', 'Широта'), T('Boylam', 'Longitude', 'Долгота')].map((l, i) => (
-                <label>
-                  {l}
-                  <input
-                    type="number"
-                    step="any"
-                    min={i ? 29 : 35.9}
-                    max={i ? 32.8 : 37.7}
-                    required
-                    value={point[i]}
-                    onChange={(e) => setPoint(point.map((p, j) => (j === i ? Number(e.target.value) : p)))}
-                  />
-                </label>
-              ))}
-            </div>
-            <label class="agree">
-              <input type="checkbox" required />
-              {T(
-                'Buluşma konumunu doğruladım.',
-                'I verified the meeting point.',
-                'Место встречи подтверждено.',
-              )}
-            </label>
-            <label>
-              {T('Rota / hizmet içeriği', 'Route / service', 'Маршрут или услуга')}
-              <input
-                name="route"
-                required
-                minLength="2"
-                maxLength="300"
-                placeholder="Suluada, Fener Koyu, Adrasan"
-              />
-            </label>
-            <label>
-              {T('Ayrıntılar', 'Details', 'Описание')}
-              <textarea
-                name="info"
-                maxLength="2400"
-                required
-                placeholder={T(
-                  'Program, koşullar ve yanınızda getirmeniz gerekenler',
-                  'Itinerary, terms and what to bring',
-                  'Программа, условия и что взять с собой',
-                )}
-              />
-            </label>
-            <div class="two">
-              <label>
-                {T('Süre (dakika)', 'Duration (minutes)', 'Время (минуты)')}
-                <input type="number" name="minutes" min="10" max="10080" required />
-              </label>
-              <label>
-                {T('Diller', 'Languages', 'Языки')}
-                <input name="lang" defaultValue="TR" maxLength="55" required />
-              </label>
-            </div>
-            <h4>{T('Özellikler', 'Features', 'Особенности')}</h4>
-            <Pills items={perks()} selected={features} onChange={set} />
-            {features.includes('transfer') && (
-              <label>
-                {T('Birim başına otel transferi (₺)', 'Hotel pickup per unit (₺)', 'Трансфер за единицу (₺)')}
-                <input type="number" name="transfer" min="0" max="200000" defaultValue="0" required />
-              </label>
-            )}
-            <label>
-              <ImagePlus />
-              {T('Fotoğraflar · 1–5 adet', 'Photos · 1–5 files', 'Фото · 1–5 файлов')}
-              <input
-                type="file"
-                accept="image/jpeg,image/png,image/webp"
-                multiple
-                name="images"
-                required
-                onChange={(e) => setImages(Array.from(e.target.files).map((f) => f.name))}
-              />
-            </label>
-            <small>
-              {images.join(', ') ||
-                T(
-                  'JPG, PNG veya WebP · en fazla 12 MB / dosya',
-                  'JPG, PNG or WebP · up to 12 MB each',
-                  'JPG, PNG или WebP · до 12 МБ',
-                )}
-            </small>
-          </>
-        )}
-        <div class="two">
-          <label>
-            {T('İlk tarih', 'Start date', 'Первая дата')}
-            <input type="date" name="from" min={day()} defaultValue={advance(day(), 1)} required />
-          </label>
-          <label>
-            {T('Gün sayısı', 'Number of days', 'Число дней')}
-            <input name="days" type="number" min="1" max="120" defaultValue="1" required />
-          </label>
-        </div>
-        <label>
-          {T('Başlama saatleri · Türkiye saati', 'Start times in Türkiye', 'Начало по времени Турции')}
-          <input name="times" defaultValue="09:00" placeholder="09:00, 14:00" required />
-        </label>
-        <small>
-          {T(
-            'Virgülle birden çok saat girebilirsin. En fazla 120 seans. Geçmiş saatler atlanır.',
-            'Separate times with commas. Up to 120 slots. Past times are skipped.',
-            'Укажите время через запятую. До 120 сеансов. Прошедшие сеансы пропускаются.',
-          )}
-        </small>
-        <div class="two">
-          <label>
-            {(editing?.kind || kind) === 'hotel'
-              ? T('Oda / gece', 'Room / night', 'Номер за ночь')
-              : (editing?.kind || kind) === 'vip'
-                ? T('Araç', 'Car', 'Автомобиль')
-                : T('Kişi', 'Guest', 'Гость')}{' '}
-            {T('fiyatı (₺)', 'price (₺)', 'цена (₺)')}
-            <input name="price" type="number" required min="1" max="2000000" />
-          </label>
-          <label>
-            {T('Kapasite / seans', 'Capacity per slot', 'Мест за сеанс')}
-            <input name="capacity" type="number" required min="1" max="1000" />
-          </label>
-        </div>
-        <button class="primary" disabled={S.busy}>
-          {S.busy
-            ? T('Kaydediliyor…', 'Saving…', 'Сохранение…')
-            : editing
-              ? T('Seansları ekle', 'Add slots', 'Добавить сеансы')
-              : T('Yayımla', 'Publish', 'Опубликовать')}
-        </button>
-      </form>
-    </Dialog>
-  )
-}
+export { Create } from './composer.jsx'
 export function Slot() {
   let s = S.editSlot
   return (

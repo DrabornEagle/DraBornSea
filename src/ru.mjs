@@ -1,4 +1,5 @@
 export const russian = {
+  Hosts: 'Организаторы',
   Profile: 'Профиль',
   'Sign in': 'Войти',
   'CHOOSE A CITY': 'ВЫБЕРИТЕ ГОРОД',
@@ -40,7 +41,7 @@ export const russian = {
   Boats: 'Катера',
   All: 'Все',
   results: 'вариантов',
-  'Pins show meeting points. Green pins are live positions shared by operators.':
+  'Pins show meeting points. Green pins are live positions shared by hosts.':
     'Метки обозначают места встречи. Зелёные показывают текущее положение судов, которым делятся организаторы.',
   Ad: 'Реклама',
   'On the map': 'На карте',
@@ -55,7 +56,6 @@ export const russian = {
   'Guest favourites are stored on this device.': 'Избранное гостя хранится на этом устройстве.',
   'Save your favourite trips': 'Сохраняйте любимые маршруты',
   'Privacy & help': 'Помощь',
-  Operators: 'Организаторы',
   'Boat tours': 'Прогулки',
   Diving: 'Дайвинг',
   Paragliding: 'Параплан',
@@ -101,7 +101,7 @@ export const russian = {
   Confirmed: 'Подтверждено',
   Completed: 'Завершено',
   Cancelled: 'Отменено',
-  'Cancelled by operator': 'Отменено организатором',
+  'Cancelled by host': 'Отменено организатором',
   'Family friendly': 'Для всей семьи',
   Lunch: 'Обед',
   Drinks: 'Напитки',
@@ -163,11 +163,11 @@ export const russian = {
   'Full name': 'Имя и фамилия',
   Phone: 'Телефон',
   'Hotel or pickup address': 'Отель или адрес подачи',
-  'Message to operator (optional)': 'Сообщение организатору (по желанию)',
+  'Message to host (optional)': 'Сообщение организатору (по желанию)',
   'Ask for an insurance quote. Sold separately.': 'Запросить стоимость страховки. Оплачивается отдельно.',
-  'The operator must confirm. Pay the operator directly. Cancel in the app before start time.':
+  'The host must confirm. Pay the host directly. Cancel in the app before start time.':
     'Дождитесь подтверждения. Оплата напрямую организатору. Отменить можно в приложении до начала.',
-  'Share my contact and reservation details with this operator.':
+  'Share my contact and reservation details with this host.':
     'Разрешаю передать данные брони и контакты организатору.',
   'Save demo': 'Сохранить пример',
   'Request booking': 'Отправить заявку',
@@ -203,12 +203,12 @@ export const russian = {
   'You can also use your DraBornDubai account.': 'Можно войти с аккаунтом DraBornDubai.',
   Email: 'Почта',
   Password: 'Пароль',
-  '8 characters minimum': 'Не менее 8 символов',
+  '6 characters minimum': 'Не менее 6 символов',
   Register: 'Регистрация',
   'Already have an account': 'У меня есть аккаунт',
   'Explore as a guest': 'Продолжить как гость',
   'Switch city': 'Сменить город',
-  'Operator centre': 'Кабинет организатора',
+  'Listing panel': 'Кабинет организатора',
   'My profile': 'Мой профиль',
   Guest: 'Гость',
   'DraBornSea account': 'Аккаунт DraBornSea',
@@ -216,8 +216,6 @@ export const russian = {
   'Sign out': 'Выйти',
   'Guest favourites and demos stay on this device. Account favourites and real reservations sync with Supabase. Email authentication is shared with DraBornDubai.':
     'Избранное гостя и примеры хранятся на устройстве. Бронирования и избранное аккаунта синхронизируются через Supabase. Общий вход с DraBornDubai.',
-  'The selected operator receives your name, phone and request. Photos, reviews and optional boat positions are public. Maps load from OpenStreetMap.':
-    'Организатор получает имя, телефон и заявку. Фотографии, отзывы и включённая геолокация судна общедоступны. Карта загружается из OpenStreetMap.',
   'Track reservations in My trips. No card details are collected. Contact us for deletion, reports and support.':
     'Следите за бронями в разделе «Поездки». Данные карты не собираются. По вопросам удаления аккаунта, жалобам и другим вопросам напишите нам.',
 }

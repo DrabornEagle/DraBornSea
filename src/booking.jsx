@@ -1,4 +1,5 @@
-import { ByOperator } from './ui.jsx'
+import { specifications } from './composer.jsx'
+import { ByHost } from './ui.jsx'
 import { useState, useRef } from 'preact/hooks'
 import {
   ArrowRight,
@@ -103,8 +104,9 @@ const navigate = (p, label) => (
 const Trial = () => (
   <p class="notice">
     {T(
-      'Örnek ilan. Fiyat, yorum ve kontenjanlar temsilidir. Denemede gerçek rezervasyon veya ödeme oluşmaz.',
-      'Demo listing. Prices, reviews and places are illustrative. No real booking or payment.',
+      'Örnek ilan. Görseller, ilan sahibi, fiyatlar, yorumlar ve kontenjanlar temsilidir. Gerçek rezervasyon veya ödeme oluşmaz.',
+      'Demo. Images, host, price, reviews and availability are illustrative. No real booking or payment.',
+      'Пример. Фото, организатор, цена, отзывы и места приведены для иллюстрации. Бронирования и оплаты нет.',
     )}
   </p>
 )
@@ -150,15 +152,19 @@ export function Detail() {
             <i />
             {t.lang}
           </div>
-          <ByOperator t={t} />
+          <ByHost t={t} />
           {t.demo && <Trial />}
           <p class="copy">{T(t.info, t.english || t.info, t.russian || t.info)}</p>
           <h3>{T('Rota ve buluşma', 'Itinerary & meeting')}</h3>
           <div class="path">
-            {[t.port, ...t.route.split(/[•,→]/)].map((x, i) => (
+            {[
+              t.port,
+              ...t.route.split(/[•,→]/).filter((x, i) => x.trim() && (i !== 0 || x.trim() !== t.port)),
+            ].map((x, i) => (
               <div key={i}>{x.trim()}</div>
             ))}
           </div>
+          {t.meeting && <p class="copy">{t.meeting}</p>}
           <div class="row wrap">
             {navigate(t, T('Yol tarifi', 'Directions'))}
             {fresh(t.gps) && navigate(t.gps, T('Canlı tekne konumu', 'Live boat location'))}
@@ -180,6 +186,15 @@ export function Detail() {
                 </span>
               ))}
           </div>
+          {Object.entries(specifications()).map(
+            ([id, label]) =>
+              t[id] && (
+                <div key={id}>
+                  <h4>{label}</h4>
+                  <p class="copy">{t[id]}</p>
+                </div>
+              ),
+          )}
           <div class="reviews">
             <h3>
               {T('Misafir yorumları', 'Guest reviews')} ({t.reviews.length})
@@ -397,7 +412,7 @@ export function Checkout() {
                   </label>
                 )}
                 <label>
-                  {T('İşletmeye not (isteğe bağlı)', 'Message to operator (optional)')}
+                  {T('İlan sahibine not (isteğe bağlı)', 'Message to host (optional)')}
                   <textarea name="note" maxLength={400} />
                 </label>
                 {t.perks.includes('insurance') && (
@@ -411,15 +426,15 @@ export function Checkout() {
                 )}
                 <p>
                   {T(
-                    'İşletme talebini onaylayınca yerin kesinleşir. Ödemeyi işletmeye yaparsın. Başlangıç saatine kadar uygulamadan iptal edebilirsin.',
-                    'The operator must confirm. Pay the operator directly. Cancel in the app before start time.',
+                    'İlan sahibi talebini onaylayınca yerin kesinleşir. Ödemeyi ilan sahibine yaparsın. Başlangıç saatine kadar uygulamadan iptal edebilirsin.',
+                    'The host must confirm. Pay the host directly. Cancel in the app before start time.',
                   )}
                 </p>
                 <label class="agree">
                   <input type="checkbox" required />
                   {T(
-                    'İletişim ve rezervasyon bilgilerimin bu işletmeyle paylaşılmasını kabul ediyorum.',
-                    'Share my contact and reservation details with this operator.',
+                    'İletişim ve rezervasyon bilgilerimin bu ilan sahibiyle paylaşılmasını kabul ediyorum.',
+                    'Share my contact and reservation details with this host.',
                   )}
                 </label>
               </>
@@ -442,7 +457,9 @@ export function Success() {
           <TicketCheck />
         </div>
         <h2>
-          {S.last.demo ? T('Deneme kaydedildi', 'Demo saved') : T('Talebin işletmeye ulaştı', 'Request sent')}
+          {S.last.demo
+            ? T('Deneme kaydedildi', 'Demo saved')
+            : T('Talebin ilan sahibine ulaştı', 'Request sent')}
         </h2>
         <b>#{S.last.id.slice(0, 8).toUpperCase()}</b>
         <p>

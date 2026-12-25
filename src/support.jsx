@@ -95,8 +95,8 @@ export function Support() {
         value={q}
         onInput={(e) => search(e.target.value)}
         placeholder={T(
-          'Kullanıcı, işletme veya mesaj ara',
-          'Search user, operator or message',
+          'Kullanıcı, ilan sahibi veya mesaj ara',
+          'Search user, host or message',
           'Поиск по имени, компании или тексту',
         )}
       />
@@ -118,7 +118,7 @@ export function Support() {
           <div>
             <b>{x.company || x.username}</b>
             <small>
-              {x.company ? T('İşletme', 'Operator', 'Организатор') : T('Kullanıcı', 'User', 'Пользователь')} ·{' '}
+              {x.company ? T('İlan sahibi', 'Host', 'Организатор') : T('Kullanıcı', 'User', 'Пользователь')} ·{' '}
               {when(x.latest)}
             </small>
             <p>{x.body}</p>

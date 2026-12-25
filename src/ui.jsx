@@ -63,6 +63,18 @@ import {
 } from './store.mjs'
 import { rating, ports, day, clock, fresh, defaults } from './core.mjs'
 import L from 'leaflet'
+import { api } from './store.mjs'
+
+let mapAccess
+async function getPublicStyle(force) {
+  if (!force && mapAccess && mapAccess.until > Date.now()) return mapAccess.token
+  const { data, error } = await api.rpc('dsea_map_style', {}, { get: true })
+  if (error || typeof data !== 'string' || !/^pk\.[a-zA-Z0-9_-]+\.[a-zA-Z0-9_-]+$/.test(data))
+    throw Error('MAP_CONFIG')
+  mapAccess = { token: data, until: Date.now() + 120000 }
+  return data
+}
+import { Layers, RotateCw } from 'lucide-preact'
 export const categories = () => ({
   all: [LayoutGrid, T('Tümü', 'All')],
   boat: [Sailboat, T('Tekne turları', 'Boat tours')],
@@ -108,18 +120,18 @@ export function Languages() {
     </Dialog>
   )
 }
-export function ByOperator({ t }) {
+export function ByHost({ t }) {
   if (!t.operator_id) return <strong>{t.company}</strong>
   return (
-    <button class="operatorLink" type="button" onClick={() => storefront(t.operator_id)}>
+    <button class="hostLink" type="button" onClick={() => storefront(t.operator_id)}>
       <span>
         <Store />
       </span>
       <div>
         <small>
           {t.demo
-            ? T('Örnek işletme', 'Demo operator', 'Пример компании')
-            : T('İşletme', 'Operator', 'Организатор')}
+            ? T('Örnek ilan sahibi', 'Demo host', 'Пример компании')
+            : T('İlan sahibi', 'Host', 'Организатор')}
         </small>
         <b>{t.company}</b>
       </div>
@@ -273,7 +285,7 @@ export function Card({ t }) {
         )}
       </button>
       <Favorite t={t} />
-      {S.page !== 'operator' && <ByOperator t={t} />}
+      {S.page !== 'host' && <ByHost t={t} />}
       <button class="body" onClick={() => select(t)}>
         <div class="between">
           <small>
@@ -284,9 +296,15 @@ export function Card({ t }) {
         </div>
         <h3>{title(t)}</h3>
         <div class="row thin">
-          <CalendarDays />
-          {when(s.departure)} <i /> <Clock3 />
-          {duration(t.minutes)}
+          <span>
+            <CalendarDays />
+            {when(s.departure)}
+          </span>{' '}
+          <i />{' '}
+          <span>
+            <Clock3 />
+            {duration(t.minutes)}
+          </span>
         </div>
         <div class="features">
           {t.perks.slice(0, 3).map((k) => (
@@ -298,7 +316,7 @@ export function Card({ t }) {
             <strong>{money(s.price)}</strong> <small>/ {unit(t.kind)}</small>
           </div>
           <span class="link">
-            {T('İncele', 'Details')}
+            <b>{T('İncele', 'Details')}</b>
             <ArrowRight />
           </span>
         </div>
@@ -381,29 +399,20 @@ export function SeaMap({ items, point, change }) {
     map = useRef(),
     last = useRef(''),
     [selected, set] = useState(''),
+    [satellite, switchStyle] = useState(false),
+    [retry, attempt] = useState(0),
+    [loading, setLoading] = useState(true),
     [failed, setFailed] = useState(false)
   const active = items?.find((t) => t.id === selected)
   useEffect(() => {
-    const m = L.map(box.current, { scrollWheelZoom: false, attributionControl: false }).setView(
-      point || [36.57, 30.8],
-      point ? 11 : 8,
-    )
+    const m = L.map(box.current, {
+      scrollWheelZoom: false,
+      attributionControl: false,
+      zoomSnap: 0.25,
+    }).setView(point || [36.57, 30.8], point ? 11 : 8)
     map.current = m
-    L.control.attribution({ prefix: false }).addTo(m)
-    let success = false
-    L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      maxZoom: 18,
-      attribution:
-        '© <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>',
-    })
-      .on('tileload', () => {
-        success = true
-        setFailed(false)
-      })
-      .on('tileerror', () => {
-        if (!success) setFailed(true)
-      })
-      .addTo(m)
+    m.setMinZoom(3)
+    m.setMaxZoom(20)
     if (change) m.on('click', (e) => change([+e.latlng.lat.toFixed(5), +e.latlng.lng.toFixed(5)]))
     let obs = new ResizeObserver(() => m.invalidateSize())
     obs.observe(box.current)
@@ -412,7 +421,65 @@ export function SeaMap({ items, point, change }) {
       m.remove()
     }
   }, [])
-  const data = JSON.stringify(point || items?.map((t) => [t.id, t.best.price, fresh(t.gps) ? t.gps : null]))
+  useEffect(() => {
+    const m = map.current
+    let live = true,
+      success = false
+    setFailed(false)
+    const style = satellite ? 'satellite-streets-v12' : 'outdoors-v12'
+    let tiles
+    setLoading(true)
+    getPublicStyle(retry > 0)
+      .then((token) => {
+        if (!live) return
+        tiles = L.tileLayer(
+          'https://api.mapbox.com/styles/v1/mapbox/' +
+            style +
+            '/tiles/512/{z}/{x}/{y}@2x?access_token=' +
+            encodeURIComponent(token),
+          {
+            tileSize: 512,
+            zoomOffset: -1,
+            minZoom: 3,
+            maxZoom: 20,
+            updateWhenIdle: true,
+            keepBuffer: 1,
+          },
+        )
+          .on('tileload', () => {
+            success = true
+            if (live) {
+              setFailed(false)
+              setLoading(false)
+            }
+          })
+          .on('tileerror', () => {
+            if (live && !success) {
+              setFailed(true)
+              setLoading(false)
+            }
+          })
+          .addTo(m)
+      })
+      .catch(() => {
+        if (live) {
+          setFailed(true)
+          setLoading(false)
+        }
+      })
+    return () => {
+      live = false
+      tiles?.remove()
+    }
+  }, [satellite, retry])
+  const coord = (t) => {
+    const p = fresh(t.gps) ? t.gps : t
+    return [p.lat, p.lng]
+  }
+  const groupKey = (t) => coord(t).join(',') + (fresh(t.gps) ? 'live' : '')
+  const nearby = active ? items.filter((t) => groupKey(t) === groupKey(active)) : []
+  const currentIndex = nearby.indexOf(active)
+  const data = JSON.stringify(point || items?.map((t) => [t.id, t.best.price, ...coord(t), !!fresh(t.gps)]))
   useEffect(() => {
     let m = map.current,
       g = L.layerGroup().addTo(m)
@@ -422,22 +489,27 @@ export function SeaMap({ items, point, change }) {
       }).addTo(g)
       m.panTo(point)
     } else {
-      const coord = (t) => {
-        const p = fresh(t.gps) ? t.gps : t
-        return [p.lat, p.lng]
+      const groups = new Map()
+      for (const t of items) {
+        const key = groupKey(t)
+        if (!groups.has(key)) groups.set(key, [])
+        groups.get(key).push(t)
       }
       const positions = items.map(coord)
       let ids = items.map((t) => t.id).join()
       if (ids && last.current !== ids) {
         last.current = ids
-        m.fitBounds(positions, { padding: [47, 64], maxZoom: 12, animate: false })
+        m.fitBounds(positions, { padding: [42, 56], maxZoom: 12, animate: false })
       }
       function place() {
         g.clearLayers()
         const used = []
         const size = m.getSize()
-        items.forEach((t, i) => {
-          const here = positions[i],
+        groups.forEach((group) => {
+          const t =
+            group.find((x) => x.id === selected) ||
+            group.reduce((a, b) => (a.best.price <= b.best.price ? a : b))
+          const here = coord(t),
             live = fresh(t.gps),
             base = m.latLngToContainerPoint(here)
           if (base.x < 0 || base.y < 0 || base.x > size.x || base.y > size.y) return
@@ -472,9 +544,10 @@ export function SeaMap({ items, point, change }) {
             '">' +
             (live ? '● ' : '') +
             money(t.best.price) +
+            (group.length > 1 ? '<b>' + group.length + '</b>' : '') +
             '</span>'
           L.marker(dest, {
-            title: title(t),
+            title: t.port + ' · ' + title(t),
             icon: L.divIcon({ html, className: 'marker', iconSize: [66, 30], iconAnchor: [33, 15] }),
           })
             .addTo(g)
@@ -492,46 +565,94 @@ export function SeaMap({ items, point, change }) {
   }, [data, selected, S.lang])
   return (
     <section class={'geomap ' + (point ? 'picker' : '')}>
-      <div ref={box} class="tiles" />
-      {failed && (
-        <small class="maperr">
-          {T('Harita yüklenemedi. İnterneti kontrol et.', 'Map unavailable. Check your connection.')}
-        </small>
-      )}
-      {active && (
-        <div class="peek">
-          <img src={photo(active.images[0], active.demo)} alt="" />
-          <button onClick={() => select(active)}>
-            <small>
-              {active.demo ? T('Örnek · ', 'Demo · ') : ''}
-              {fresh(active.gps) ? T('Canlı konum', 'Live position') : active.port}
-            </small>
-            <b>
-              {title(active)} · {active.company}
-            </b>
-            <small>
-              {when(active.best.departure)} · {money(active.best.price)}
-            </small>
-          </button>
-          <button onClick={() => set('')}>
-            <X />
-          </button>
-        </div>
-      )}
-      {point && (
+      <div class="mapstage">
+        <div ref={box} class="tiles" />
         <button
           type="button"
-          class="round gps"
-          onClick={() =>
-            action(async () => {
-              let p = await position()
-              change([p.lat, p.lng])
-            })
-          }
+          class="styleSwap"
+          aria-pressed={satellite}
+          onClick={() => switchStyle(!satellite)}
         >
-          <LocateFixed />
+          <Layers />
+          {satellite ? T('Harita', 'Map') : T('Uydu', 'Satellite', 'Спутник')}
         </button>
-      )}
+        <a
+          class="mapbox-wordmark"
+          href="https://www.mapbox.com/"
+          target="_blank"
+          rel="noopener"
+          aria-label="Mapbox"
+        />
+        {loading && (
+          <small class="loadingMap" role="status">
+            {T('Harita yükleniyor…', 'Loading map…', 'Загрузка карты…')}
+          </small>
+        )}
+        {failed && (
+          <button type="button" class="maperr" onClick={() => attempt(retry + 1)}>
+            <RotateCw />
+            {T('Harita yüklenemedi. İnterneti kontrol et.', 'Map unavailable. Check your connection.')}
+          </button>
+        )}
+        {active && (
+          <div class="peek">
+            <img src={photo(active.images[0], active.demo)} alt="" />
+            <button onClick={() => select(active)}>
+              <small>
+                {active.demo ? T('Örnek · ', 'Demo · ') : ''}
+                {fresh(active.gps) ? T('Canlı konum', 'Live position') : active.port}
+              </small>
+              <b>
+                {title(active)} · {active.company}
+              </b>
+              <small>
+                {when(active.best.departure)} · {money(active.best.price)}
+              </small>
+            </button>
+            {nearby.length > 1 && (
+              <button
+                type="button"
+                class="nextPin"
+                aria-label={T('Sıradaki ilan', 'Next listing', 'Далее')}
+                onClick={() => set(nearby[(currentIndex + 1) % nearby.length].id)}
+              >
+                {currentIndex + 1}/{nearby.length}
+                <ChevronRight />
+              </button>
+            )}
+            <button type="button" aria-label={T('Kapat', 'Close')} onClick={() => set('')}>
+              <X />
+            </button>
+          </div>
+        )}
+        {point && (
+          <button
+            type="button"
+            class="round gps"
+            aria-label={T('Mevcut konumumu kullan', 'Use my location', 'Моё местоположение')}
+            onClick={() =>
+              action(async () => {
+                let p = await position()
+                change([p.lat, p.lng])
+              })
+            }
+          >
+            <LocateFixed />
+          </button>
+        )}
+      </div>
+      <div class="mapCredit">
+        <a href="https://www.mapbox.com/about/maps/" target="_blank" rel="noopener">
+          © Mapbox
+        </a>
+        <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">
+          © OpenStreetMap
+        </a>
+        {satellite && <span>© Maxar</span>}
+        <a href="https://apps.mapbox.com/feedback/" target="_blank" rel="noopener">
+          Improve this map
+        </a>
+      </div>
     </section>
   )
 }
