@@ -3,7 +3,7 @@ import assert from 'node:assert/strict'
 import {chromium} from 'playwright'
 import {serve} from '../scripts/serve.mjs'
 const server=serve(8092)
-const browser=await chromium.launch({headless:true})
+const browser=await chromium.launch({headless:true,executablePath:process.env.CHROME})
 const errors=[]
 async function check(width,role){
  const p=await browser.newPage({viewport:{width,height:width>1000?970:854},reducedMotion:'reduce'})
