@@ -229,7 +229,7 @@ export function Business() {
           </label>
           <label>{T('Hizmet bölgesi','Area','Район обслуживания')}<input name="region" required minLength="2" maxLength="80" placeholder="Kaş, Antalya"/></label>
           <label>{T('İşletme tanıtımı','Business description','Описание компании')}<textarea required minLength="10" maxLength="600" rows="4" name="about"/></label>
-          <button class="primary" disabled={S.busy}>{T('Başvuruyu gönder','Submit application','Отправить заявку')} <ArrowRight /></button></>
+          <button class="primary" disabled={S.busy}>{T('Başvuruyu gönder','Submit application','Отправить заявку')} <ArrowRight /></button></>}
         </form>
       ) : o.status !== 'active' ? (
         <p class="notice">
