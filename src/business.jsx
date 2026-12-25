@@ -403,7 +403,7 @@ export function GPS() {
     <Dialog label={T('Canlı konum','Live position','Геолокация')}>
       <div class="pad stack">
         <p>
-          {T('Bu telefonun konumu herkese görünür. Yalnızca teknedeyken başlat. Uygulama açıkken 45 saniyede bir güncellenir. {T('Güncelle','Update','Обновить')}me kesilirse 150 saniye içinde gizlenir.','Location is public. Start only on the boat. Updates every 45 seconds while open and disappears after 150 seconds without an update.','Геолокация видна всем. Включайте только на судне. Обновляется каждые 45 секунд в приложении и скрывается через 150 секунд без обновлений.')}
+          {T('Bu telefonun konumu herkese görünür. Yalnızca teknedeyken başlat. Uygulama açıkken 45 saniyede bir güncellenir. Güncelleme kesilirse 150 saniye içinde gizlenir.','Location is public. Start only on the boat. Updates every 45 seconds while open and disappears after 150 seconds without an update.','Геолокация видна всем. Включайте только на судне. Обновляется каждые 45 секунд в приложении и скрывается через 150 секунд без обновлений.')}
         </p>
         <button
           class="primary"
