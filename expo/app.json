@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "name": "DraBornSea",
+    "slug": "drabornsea",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./icon.png",
+    "android": { "package": "com.draborneagle.drabornsea", "versionCode": 1 },
+    "platforms": ["android"]
+  }
+}
