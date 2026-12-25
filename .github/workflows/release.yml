@@ -2,7 +2,7 @@ name: Verified APK release
 on:
   push:
     branches: [main]
-    paths: ['releases/SHA256SUMS', 'releases/*.apk']
+    paths: ['releases/SHA256SUMS', 'releases/*.apk', '.github/workflows/release.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -30,6 +30,10 @@ jobs:
           "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/manifest"
           grep -F "package: name='com.draborneagle.drabornsea'" "$RUNNER_TEMP/manifest"
           grep -F "versionName='${tag#v}'" "$RUNNER_TEMP/manifest"
+          version_code="$(sed -n 's/.*android:versionCode="\([0-9]*\)".*/\1/p' android/AndroidManifest.xml)"
+          test -n "$version_code"
+          grep -F "versionCode='$version_code'" "$RUNNER_TEMP/manifest"
+          "$bt/zipalign" -c 4 "$apk"
           unzip -q "$apk" 'assets/*' -d "$RUNNER_TEMP/verification"
           diff -qr web "$RUNNER_TEMP/verification/assets"
           echo "APK=$apk" >> "$GITHUB_ENV"
