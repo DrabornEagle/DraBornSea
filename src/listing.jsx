@@ -96,12 +96,15 @@ export function Auth() {
       <form class="pad stack" onSubmit={submit}>
         <img class="authlogo" src="icon.png" alt="DraBornSea" />
         <h2>{T('Planların her yerde yanında.', 'Your trips, on every device.')}</h2>
-        <p>
-          {T('DraBornDubai hesabınla da giriş yapabilirsin.', 'You can also use your DraBornDubai account.')}
-        </p>
         <label>
           {T('E-posta', 'Email')}
-          <input type="email" required name="email" autoComplete="email" placeholder="ornek@posta.com" />
+          <input
+            type="email"
+            required
+            name="email"
+            autoComplete="email"
+            placeholder={T('E-posta', 'Email')}
+          />
         </label>
         <label>
           {T('Şifre', 'Password')}
@@ -295,7 +298,7 @@ export function Profile() {
 const policyLabel = () => T('Gizlilik Politikası', 'Privacy Policy', 'Политика конфиденциальности')
 const deleteLabel = () => T('Hesabımı sil', 'Delete my account', 'Удалить аккаунт')
 const deleteMail =
-  'mailto:draborneagle@gmail.com?subject=DraBornSea%20hesap%20silme%20talebi&body=DraBornSea%20hesab%C4%B1m%C4%B1n%20ve%20ili%C5%9Fkili%20ki%C5%9Fisel%20verilerimin%20silinmesini%20istiyorum.%20Bu%20iletiyi%20kay%C4%B1tl%C4%B1%20e-posta%20adresimden%20g%C3%B6nderiyorum.'
+  'mailto:support@draborneagle.com?subject=DraBornSea%20hesap%20silme%20talebi&body=DraBornSea%20hesab%C4%B1m%C4%B1n%20ve%20ili%C5%9Fkili%20ki%C5%9Fisel%20verilerimin%20silinmesini%20istiyorum.%20Bu%20iletiyi%20kay%C4%B1tl%C4%B1%20e-posta%20adresimden%20g%C3%B6nderiyorum.'
 export function Privacy() {
   const [ask, setAsk] = useState(false)
   return (
@@ -304,9 +307,9 @@ export function Privacy() {
         <h3>DraBornSea · DrabornEagle</h3>
         <p>
           {T(
-            'Misafir favorileri ve denemeler cihazında kalır. Hesapla kaydedilen bilgiler Supabase üzerinden eşitlenir. Giriş hizmeti DraBornDubai ile ortaktır.',
-            'Guest favourites and demos stay on your device. Supabase syncs account data. Authentication is shared with DraBornDubai.',
-            'Избранное гостя и примеры хранятся на устройстве. Данные аккаунта синхронизируются через Supabase. Вход общий с DraBornDubai.',
+            'Misafir favorileri ve denemeler cihazında kalır. Hesapla kaydedilen bilgiler Supabase üzerinden eşitlenir.',
+            'Guest favourites and demos stay on your device. Supabase syncs account data.',
+            'Избранное гостя и примеры хранятся на устройстве. Данные аккаунта синхронизируются через Supabase.',
           )}
         </p>
         <p>
@@ -331,9 +334,9 @@ export function Privacy() {
           {deleteLabel()}
         </button>
         <SupportButton />
-        <a class="link" href="mailto:draborneagle@gmail.com?subject=DraBornSea">
+        <a class="link" href="mailto:support@draborneagle.com?subject=DraBornSea">
           <Mail />
-          draborneagle@gmail.com
+          support@draborneagle.com
         </a>
         <button
           type="button"
@@ -386,9 +389,9 @@ export function Erase() {
         </p>
         <p>
           {T(
-            'Talep DraBornSea içindir. DraBornDubai ile ortak kullandığın girişin kapsamını silme öncesi doğrularız. Şifreni paylaşma.',
-            'This request covers DraBornSea. We verify the scope of your shared DraBornDubai sign-in before removal. Do not send your password.',
-            'Запрос касается DraBornSea. Перед удалением уточним, затрагивает ли оно общий вход с DraBornDubai. Не сообщайте пароль.',
+            'Talep DraBornSea içindir. Şifreni paylaşma.',
+            'This request covers DraBornSea. Do not send your password.',
+            'Запрос касается DraBornSea. Не сообщайте пароль.',
           )}
         </p>
         {S.user &&
@@ -438,7 +441,7 @@ export function Erase() {
         </p>
         <a class="soft" href={deleteMail}>
           <Mail />
-          draborneagle@gmail.com
+          support@draborneagle.com
         </a>
         <a class="link" href={site + 'account-deletion/'} target="_blank" rel="noopener">
           {T('Silme adımlarını oku', 'Read deletion steps (TR)', 'Инструкции (TR)')}

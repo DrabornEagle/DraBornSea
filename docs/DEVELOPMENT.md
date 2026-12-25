@@ -15,12 +15,18 @@ npm start
 
 ## Android
 
-- Paket adı `com.draborneagle.drabornsea`, versionName `0.3`, versionCode `3`. Başlangıç API 26, hedef API 36.
+- Paket adı `com.draborneagle.drabornsea`, versionName `0.4`, versionCode `1`. Başlangıç API 26, hedef API 36.
 - Sistem WebView yalnızca uygulama içindeki dosyaları güvenilir yerel HTTPS kökeninde açar. Harici bağlantılar uygun uygulamaya yönlendirilir. Fotoğraf seçimi sistem belge seçicisiyle çalışır.
 - **Actions → DraBornSea Android → Run workflow** ile test APK’sı üret. Test imzası geçicidir. Telefonundaki kalıcı imzalı sürümü güncellemek için release APK kullan.
 - Yeni kalıcı imzalı çıktıları GitHub'da derlemek için güvenilir ana dalda iki Actions secret gerekir. `SEA_KEYSTORE_BASE64` tek girişli PKCS12 dosyasına ait Base64 verisidir. `SEA_STORE_PASSWORD` bu dosyanın parolasıdır. Özel anahtarları, parolaları veya Base64 verisini hiçbir zaman kaynak koda koyma. Tanımlandıktan sonra ana dalda **sign** seçeneğiyle derle.
 - Yerel release için JDK 21 ve Android SDK platform 36, Build Tools 36.0.0 ile `SEA_KEYSTORE` ve `SEA_PASS_FILE` ortam değişkenlerini özel dosyaların mutlak yollarına ayarlayıp `bash android/build.sh` çalıştır.
 - `releases/` dizininde imzalı sürüm ve güncel SHA256SUMS dosyası birlikte yayımlandığında **Verified APK release** paketi, imzayı, sürüm bilgisini ve web varlıklarını karşılaştırır. Kontroller geçerse GitHub Releases üzerinden dağıtır.
+
+### Android App Bundle
+
+İmzalı APK derlemesinden sonra aynı ortamda `BUNDLETOOL_JAR` değişkenini bundletool-all 1.18.2 dosyasının mutlak yoluna ayarla. `bash android/bundle.sh` komutu kaynakları protokol arabelleği biçiminde derler, temel modülü oluşturur, AAB dosyasını aynı kimlikle imzalar ve doğrular. Çıktı `android/out/DraBornSea.aab` konumundadır. AAB ve imzalama dosyaları bu depoya eklenmez.
+
+v0.4 için sürüm kodu 1 olarak ayarlandı. Bu sürüm, kodu 2 veya 3 olan APK’ların üzerine kurulamaz. Gelecekteki güncellemelerde dağıtılmış en yüksek sürüm kodunun üzerine çık.
 
 ## İlan ve rezervasyon
 
@@ -36,7 +42,7 @@ Yeni kurulumda sırasıyla [temel şema](../backend/schema.sql), [v0.2](../backe
 
 Kişisel veriler özel şemadadır. İstemci bunlara yalnızca yetki denetimli işlevlerle erişir. Genel katalog ve oturum gerektiren işlemler iki RPC üzerinden yürür. Realtime bildirimi yalnızca verinin yenilenmesi gerektiğini iletir. Açık uygulama 20 saniyede bir ve görünür olduğunda yeniden sorgular. Fotoğraflar herkese açık JPEG olarak saklanır.
 
-`node scripts/test-db.mjs` tek bir SQL testi üretir. İzole bir deneme şeması kullanır, Auth kullanıcısı oluşturmaz ve işlemi geri alır. Canlı müşteri verisiyle test yapılmamalıdır. Ödeme alma, poliçe kesme, harici otel envanteri ve arka planda konum takibi v0.3 kapsamına dahil değildir.
+`node scripts/test-db.mjs` tek bir SQL testi üretir. İzole bir deneme şeması kullanır, Auth kullanıcısı oluşturmaz ve işlemi geri alır. Canlı müşteri verisiyle test yapılmamalıdır. Ödeme alma, poliçe kesme, harici otel envanteri ve arka planda konum takibi v0.4 kapsamına dahil değildir.
 
 ## Harita ve ilan düzenleme
 

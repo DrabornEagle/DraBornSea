@@ -149,12 +149,29 @@ async function check(width, role) {
       await click('.tour .cover')
       await p.waitForSelector('dialog .hostLink')
       await click('dialog header button')
+      await click(width > 990 ? '.nav nav button:nth-child(2)' : '.bottomnav button:nth-child(2)')
+      await p.waitForSelector('.pin b')
+      const offsets = await p.locator('.pin b').evaluateAll((badges) =>
+        badges.map((b) => {
+          const rect = b.getBoundingClientRect()
+          const range = document.createRange()
+          range.selectNodeContents(b)
+          const n = range.getBoundingClientRect()
+          return Math.abs(n.left + n.width / 2 - rect.left - rect.width / 2)
+        }),
+      )
+      assert.ok(offsets.length > 0 && offsets.every((x) => x < 1), JSON.stringify(offsets))
       if (width > 990) return
       await profile()
       await snap(width === 393 ? 'profile' : null)
       await click('.deleteAccount')
       assert.equal(await p.locator('dialog a[href^="mailto"]').count(), 1)
       assert.equal(await p.locator('.deleteRequest').count(), 0)
+      assert.ok(
+        (await p.locator('dialog a[href^="mailto"]').getAttribute('href')).startsWith(
+          'mailto:support@draborneagle.com?',
+        ),
+      )
       await click('dialog header button')
       await click('.palettes .coral')
       assert.equal(await p.locator('html').getAttribute('data-theme'), 'coral')
@@ -317,7 +334,7 @@ try {
   for (let path of ['privacy', 'account-deletion']) {
     const r = await policy.goto('http://127.0.0.1:8092/DraBornSea/' + path + '/')
     assert.ok(r.ok())
-    assert.ok((await policy.locator('body').innerText()).includes('draborneagle@gmail.com'))
+    assert.ok((await policy.locator('body').innerText()).includes('support@draborneagle.com'))
     assert.equal((await policy.locator('a[href="../account-deletion/"]').count()) > 0, true)
     assert.ok(await policy.locator('body').evaluate((el) => el.scrollWidth <= innerWidth + 1))
   }

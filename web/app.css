@@ -3373,7 +3373,13 @@ main {
   border-radius: 20px;
   font-size: 10px;
   min-width: 19px;
-  line-height: 17px;
+  height: 19px;
+  padding-inline: 3px;
+  display: inline-grid;
+  place-items: center;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
   border: 1.5px solid white;
   color: white;
 }

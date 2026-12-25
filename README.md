@@ -3,19 +3,19 @@
   <h1>DraBornSea</h1>
   <p><b>Antalya’da bir sonraki rotanı bul.</b></p>
   <p>10 kategori · 30 örnek ilan · Türkçe · English · Русский</p>
-  <a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.3/DraBornSea-v0.3.apk"><img width="310" src="docs/android.svg" alt="DraBornSea Android APK indir"></a>
-  <p><b><a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.3/DraBornSea-v0.3.apk">Android APK indir · v0.3</a></b> &nbsp; · &nbsp; <b><a href="https://www.draborneagle.com/DraBornSea/">Web uygulamasını aç</a></b></p>
+  <a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.4/DraBornSea-v0.4.apk"><img width="310" src="docs/android.svg" alt="DraBornSea Android APK indir"></a>
+  <p><b><a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.4/DraBornSea-v0.4.apk">Android APK indir · v0.4</a></b> &nbsp; · &nbsp; <b><a href="https://www.draborneagle.com/DraBornSea/">Web uygulamasını aç</a></b></p>
 </div>
 
 ## Android APK indir
 
 | Sürüm | İndirme |
 | --- | --- |
-| **v0.3** · Android 8 ve üzeri · sürüm kodu **3** | [**DraBornSea-v0.3.apk**](https://github.com/DrabornEagle/DraBornSea/releases/download/v0.3/DraBornSea-v0.3.apk) |
-| Aynı imzalı dosyanın depodaki kopyası | [Doğrudan indir](https://github.com/DrabornEagle/DraBornSea/raw/refs/heads/main/releases/DraBornSea-v0.3.apk) |
+| **v0.4** · Android 8 ve üzeri · sürüm kodu **1** | [**DraBornSea-v0.4.apk**](https://github.com/DrabornEagle/DraBornSea/releases/download/v0.4/DraBornSea-v0.4.apk) |
+| Aynı imzalı dosyanın depodaki kopyası | [Doğrudan indir](https://github.com/DrabornEagle/DraBornSea/raw/refs/heads/main/releases/DraBornSea-v0.4.apk) |
 | Dosya doğrulama ve önceki sürümler | [SHA-256](releases/SHA256SUMS) · [Sürüm arşivi](https://github.com/DrabornEagle/DraBornSea/releases) |
 
-v0.1 veya v0.2 yüklüyse APK’yı açıp **Güncelle** seçeneğini kullan. Uygulamayı kaldırmana gerek yok.
+> **Kurulum uyarısı** · v0.4 sürüm kodu 1 olduğu için Android v0.2 ve v0.3 üzerine kurulumu engeller. Kaldırma işlemi cihazdaki misafir kayıtlarını siler. Yerel kayıtlarını korumak için web uygulamasını kullanabilirsin.
 
 [![DraBornSea ile Antalya’da deneyim ara](docs/desktop.jpg)](https://www.draborneagle.com/DraBornSea/)
 

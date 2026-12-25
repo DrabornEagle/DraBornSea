@@ -949,7 +949,7 @@ function App() {
           <main key={S.page} class={'frame ' + (Page ? 'subpage' : '')}>
             {Page ? <Page /> : <Explore map={S.page === 'map'} />}
             <footer class="between">
-              <small>DraBornSea · v0.3</small>
+              <small>DraBornSea · v0.4</small>
               <button onClick={() => sheet('privacy')}>
                 {T('Gizlilik Politikası', 'Privacy Policy', 'Политика конфиденциальности')}
               </button>

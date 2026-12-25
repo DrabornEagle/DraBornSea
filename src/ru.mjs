@@ -200,7 +200,6 @@ export const russian = {
   'Welcome!': 'Добро пожаловать!',
   'Create account': 'Создать аккаунт',
   'Your trips, on every device.': 'Поездки на всех устройствах.',
-  'You can also use your DraBornDubai account.': 'Можно войти с аккаунтом DraBornDubai.',
   Email: 'Почта',
   Password: 'Пароль',
   '6 characters minimum': 'Не менее 6 символов',
@@ -214,8 +213,6 @@ export const russian = {
   'DraBornSea account': 'Аккаунт DraBornSea',
   'Sync trips across devices.': 'Синхронизируйте поездки между устройствами.',
   'Sign out': 'Выйти',
-  'Guest favourites and demos stay on this device. Account favourites and real reservations sync with Supabase. Email authentication is shared with DraBornDubai.':
-    'Избранное гостя и примеры хранятся на устройстве. Бронирования и избранное аккаунта синхронизируются через Supabase. Общий вход с DraBornDubai.',
   'Track reservations in My trips. No card details are collected. Contact us for deletion, reports and support.':
     'Следите за бронями в разделе «Поездки». Данные карты не собираются. По вопросам удаления аккаунта, жалобам и другим вопросам напишите нам.',
 }
