@@ -43,7 +43,9 @@ jobs:
           npx expo export --platform android --max-workers 2
       - name: Compile Android package
         run: |
-          sdkmanager "platforms;android-36" "build-tools;36.0.0"
+          if [[ ! -s "$ANDROID_HOME/platforms/android-36/android.jar" || ! -x "$ANDROID_HOME/build-tools/36.0.0/d8" ]]; then
+            "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platforms;android-36" "build-tools;36.0.0"
+          fi
           bash android/build.sh
       - name: Make a temporary test build
         if: ${{ !inputs.sign }}

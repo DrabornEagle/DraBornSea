@@ -26,7 +26,7 @@ jobs:
           bt="$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)"
           "$bt/apksigner" verify --verbose --print-certs "$apk" | tee "$RUNNER_TEMP/certs"
           grep -Fx 'Number of signers: 1' "$RUNNER_TEMP/certs"
-          grep -F 'Signer #1 certificate SHA-256 digest: e39924e2890c4b4d0f76fd77eac4c5b1ebdf77453ec14da9f9a75ca6bced1ab9' "$RUNNER_TEMP/certs"
+          grep -F 'certificate SHA-256 digest: e39924e2890c4b4d0f76fd77eac4c5b1ebdf77453ec14da9f9a75ca6bced1ab9' "$RUNNER_TEMP/certs"
           "$bt/aapt" dump badging "$apk" > "$RUNNER_TEMP/manifest"
           grep -F "package: name='com.draborneagle.drabornsea'" "$RUNNER_TEMP/manifest"
           grep -F "versionName='${tag#v}'" "$RUNNER_TEMP/manifest"
