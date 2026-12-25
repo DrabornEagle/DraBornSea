@@ -1,12 +1,13 @@
-## DraBornSea v0.1 · Antalya
+## DraBornSea v0.2 · Antalya
 
-Android sürüm kodu 1 · com.draborneagle.drabornsea · Android 8 ve üzeri
+**[Android APK indir](https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk)** · [Web uygulamasını aç](https://www.draborneagle.com/DraBornSea/)
 
-- Antalya şehir seçimi, Türkçe ve İngilizce gezgin ekranları, 10 kategori.
-- Saat, bölge, kişi, fiyat ve özellik filtreleri. Harita, favoriler ve takvim.
-- Ortak hesap, seans bazlı kontenjan, işletme onayı ve iptal.
-- İşletme başvurusu, fotoğraflar, tanıtım yönetimi ve isteğe bağlı konum paylaşımı.
+Android 8 ve üzeri · Sürüm kodu 2 · `com.draborneagle.drabornsea`
 
-**İlk kullanım** için güncel Android System WebView önerilir. Örnekler cihazda denenir. Gerçek rezervasyonlar için hesap, internet ve onaylı bir işletmenin aktif seansı gerekir. Ödeme doğrudan işletmeye yapılır.
+- Keşfet ve Profilim yenilendi. Akdeniz, Gece ve Mercan temaları ile Rusça dil seçimi eklendi.
+- İşletme başvurusunu gizleyen pasif hesap hatası düzeltildi. İlanlar artık işletme sayfalarına bağlanıyor.
+- İşletme ve yönetici raporları müşteri sayısı, ciro, komisyon ve net kazancı gün, hafta veya ay bazında gösteriyor.
+- Yönetici her işletme için yüzde veya müşteri başına sabit TL seçebiliyor. Değişiklikler yeni rezervasyonlara uygulanıyor.
+- Destek merkezinde kullanıcılar ve işletmeler yöneticiyle özel mesajlaşabiliyor.
 
-[Web uygulaması](https://www.draborneagle.com/DraBornSea/) · [Expo Go ile deneme](https://github.com/DrabornEagle/DraBornSea/blob/main/docs/DEVELOPMENT.md)
+v0.1 yüklüyse uygulamayı kaldırmadan güncelleyebilirsin. Örnek ilanlar gerçek rezervasyon oluşturmaz.

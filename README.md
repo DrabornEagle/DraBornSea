@@ -1,71 +1,52 @@
 <div align="center">
-  <img src="web/icon.png" alt="" width="80">
+  <img src="web/icon.png" alt="DraBornSea" width="74">
   <h1>DraBornSea</h1>
-  <p><b>Antalya’da bugün nereye gitmek istersin?</b></p>
-  <p>Tekne turları, dalış, doğa, konaklama ve ulaşım için ortak bir tatil planı.</p>
-  <a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.1/DraBornSea-v0.1.apk"><img height="38" alt="İmzalı Android APK" src="https://img.shields.io/badge/Android_APK-v0.1-0754D3?style=for-the-badge&amp;logo=android&amp;logoColor=white&amp;labelColor=092747"></a>
-  &nbsp;
-  <a href="https://www.draborneagle.com/DraBornSea/"><img height="38" alt="Web'de keşfet" src="https://img.shields.io/badge/Web'de_keşfet-00766F?style=for-the-badge&amp;logo=googlechrome&amp;logoColor=white"></a>
-  &nbsp;
-  <a href="https://github.com/DrabornEagle/DraBornSea/actions/workflows/android.yml"><img height="38" alt="GitHub Actions" src="https://img.shields.io/badge/Android_derle-092747?style=for-the-badge&amp;logo=githubactions&amp;logoColor=white"></a>
-  <br><br>
-  <img src="docs/city.jpg" width="100%" alt="DraBornSea şehir seçimi, Antalya açıklarında bir gulet ve kilitli Muğla seçeneği">
-  <p><a href="#keşif">Keşif</a> · <a href="#rezervasyon">Rezervasyon</a> · <a href="#işletmeler">İşletmeler</a> · <a href="docs/DEVELOPMENT.md">Termux ve Expo Go 59</a> · <a href="releases/NOTES.md">Sürüm notları</a></p>
+  <p><b>Antalya’da bir sonraki rotanı bul.</b></p>
+  <p>Deniz, doğa, ulaşım ve konaklama · Türkçe · English · Русский</p>
+  <a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk"><img width="310" src="docs/android.svg" alt="DraBornSea Android APK indir"></a>
+  <p><b><a href="https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk">Android APK indir · v0.2</a></b> &nbsp; · &nbsp; <b><a href="https://www.draborneagle.com/DraBornSea/">Web uygulamasını aç</a></b></p>
 </div>
 
-> **Antalya açık, Muğla yakında.** “Örnek” etiketi taşıyan 14 deneyim, uygulamayı denemek içindir. Örnek saatler, fiyatlar, puanlar ve koltuklar gerçek işletme verisi değildir. Filtrelerden örnekleri gizleyebilirsin.
+## Android APK indir
 
-## Keşif
-
-<table>
-<tr>
-<td width="33%"><img src="docs/discover.jpg" alt="Antalya keşfet ekranı"></td>
-<td width="33%"><img src="docs/map.jpg" alt="Antalya sahil şeridi ve haritadaki fiyatlar"></td>
-<td width="33%"><img src="docs/trip.jpg" alt="Suluada tur programı ve müsaitlik"></td>
-</tr>
-<tr><th>Bir rota seç</th><th>Haritada karşılaştır</th><th>Yerini planla</th></tr>
-</table>
-
-| Aradığın deneyim | Nasıl bulursun? |
+| Sürüm | İndirme |
 | --- | --- |
-| Bugün saat 09.00’da kalkacak tekneler | Tekne turları → Bugün → 09.00 |
-| Çocuklarla Suluada | Suluada → Aile dostu → kişi sayısı |
-| Uygun fiyatlı bir gün | Tarih ve bölge seç → En ucuz |
-| Dalış, yüzme veya köpük partisi | Filtrele → Özellikler |
-| Yolculuğu tamamlayacak hizmetler | Havalimanı transferi, şoförlü VIP araç ve otel |
-| Dağda veya denizde macera | ATV ve Jeep safari, balık avı, kamp, dalış ve yamaç paraşütü |
+| **v0.2** · Android 8 ve üzeri · sürüm kodu **2** | [**DraBornSea-v0.2.apk**](https://github.com/DrabornEagle/DraBornSea/releases/download/v0.2/DraBornSea-v0.2.apk) |
+| Aynı imzalı dosyanın depodaki kopyası | [Doğrudan indir](https://github.com/DrabornEagle/DraBornSea/raw/refs/heads/main/releases/DraBornSea-v0.2.apk) |
+| Dosya doğrulama ve önceki sürümler | [SHA-256](releases/SHA256SUMS) · [Sürüm arşivi](https://github.com/DrabornEagle/DraBornSea/releases) |
 
-Haritada fiyat etiketine dokunarak turu açabilirsin. Mavi ve beyaz işaretler buluşma noktasıdır. Yeşil işaretler işletmelerin paylaştığı güncel konumu gösterir. Konum yenilenmezse 150 saniye sonra gizlenir.
+v0.1 yüklüyse APK’yı açıp **Güncelle** seçeneğini kullan. Uygulamayı kaldırmana gerek yok.
 
-## Rezervasyon
+[![DraBornSea ile Antalya’da deneyim ara](docs/desktop.jpg)](https://www.draborneagle.com/DraBornSea/)
 
-1. Misafir olarak keşfet veya e-posta hesabınla oturum aç. Mevcut DraBornDubai hesabını da kullanabilirsin.
-2. Tarihi ve saati seç. Katılımcı sayısı ile varsa otel transferini ekle. Planların çakışırsa uyarı görürsün.
-3. Gerçek bir ilanda iletişim bilgilerini girip toplam tutarı onayla. İşletme onayını **Seyahatlerim** ekranında kontrol et.
-4. Onaylanan planı takvimine ekle, buluşma noktasına yol tarifi al veya başlangıç saatinden önce iptal et. Tamamlanan geziyi bir kez değerlendirebilirsin.
+## Antalya’yı keşfet
 
-Gerçek rezervasyonlar ve hesap favorileri aynı hesapla Android ve web’de görünür. Misafir favorileri ve denemeler cihazda kalır. Ödeme işletmeye yapılır. Uygulama kart bilgisi istemez.
+<p align="center">
+  <img src="docs/discover.jpg" width="31%" alt="Tur, tarih ve kişi seçimi">
+  <img src="docs/profile.jpg" width="31%" alt="Profil, başvuru ve destek">
+  <img src="docs/midnight.jpg" width="31%" alt="Gece teması ve Rusça arayüz">
+</p>
 
-![DraBornSea masaüstü görünümü](docs/desktop.jpg)
+- **Harita ve arama** ile Suluada, Kekova veya Phaselis gibi rotaları bul. Kalkış saatine, fiyata, uygun yerlere ve aile dostu seçeneklere göre filtrele.
+- **İşletme adına** dokunarak aynı işletmenin diğer aktivitelerine geç. İşletme sayfasını bağlantıyla paylaş.
+- **Seyahatlerim** bölümünden onay durumunu gör, yol tarifi al, rezervasyonu takvime ekle ve deneyimini değerlendir.
+- **Profilim** bölümünden Akdeniz, Gece veya Mercan görünümünü seç. Destek merkezinden yöneticiye yaz.
 
-## İşletmeler
+Tekne turları · Dalış · ATV Safari · Jeep Safari · Yamaç paraşütü · Balık avı · Kamp · Havalimanı transferi · VIP araç · Otel
 
-**Profilim → İşletme paneli** üzerinden başvur. Onaydan sonra fotoğraflarını yükle, buluşma noktasını haritada seç, birden çok saat ve gün için seans oluştur. Fiyat ve kapasiteyi her seans için güncelleyebilir, ilanını gizleyebilir ve talepleri yönetebilirsin.
+> Örnek etiketli ilanlar deneme amaçlıdır. Fiyatlar, müsaitlik ve işletme adları temsilidir. Gerçek rezervasyon için oturum aç ve onaylı bir işletmenin yayımladığı seansı seç. Ödeme doğrudan işletmeye yapılır.
 
-| Özellik | v0.1 |
+## İşletmeler ve yönetim
+
+**Profilim → İşletme başvurusu** yoluyla adını, telefonunu, hizmet bölgeni ve işletme tanıtımını gönder. Yönetici onayından sonra fotoğraf, rota, fiyat, tarih ve kontenjan ekleyebilirsin.
+
+| İşletme paneli | Yönetim paneli |
 | --- | --- |
-| Koltuk yönetimi | Talep gönderildiğinde müsaitlik düşer. İptal veya ret kontenjanı geri açar. |
-| Komisyon | İşletme bazında %5–10, başlangıçta %7,5. Tamamlanan satışlar panelde raporlanır. |
-| Tanıtım | Süreli Premium, öne çıkan ilan ve reklam alanları yönetici tarafından etkinleştirilir. |
-| Ek hizmetler | Otel transferi seçimi ve sigorta teklifi talebi. Otomatik tahsilat veya poliçe düzenleme yoktur. |
+| Kendi ilanlarını ve seanslarını düzenle | Başvuruları incele, işletme durumunu değiştir |
+| Rezervasyonları onayla, iptal et veya tamamla | Her işletmeye yüzde veya müşteri başına sabit TL belirle |
+| Gün, hafta ve ay bazında müşteri, ciro, komisyon ve net kazancı gör | Tüm işletmeleri birlikte veya ayrı ayrı incele |
+| Destek merkezinde yöneticiyle yazış | Mesajları yanıtla ve tanıtımları yönet |
 
-## Geliştirme
+Raporlar Türkiye saatiyle hizmetin başladığı güne göre hazırlanır. Müşteri sayısı tamamlanan rezervasyonlardaki kişi toplamıdır. Komisyon değişikliği önceki rezervasyonların tutarlarını etkilemez.
 
-[Android](android/) · [Ortak arayüz](src/) · [Web derlemesi](web/) · [Expo önizleme](expo/) · [Supabase](backend/) · [Testler](tests/)
-
-[![Android](https://github.com/DrabornEagle/DraBornSea/actions/workflows/android.yml/badge.svg)](https://github.com/DrabornEagle/DraBornSea/actions/workflows/android.yml)
-[![Release](https://github.com/DrabornEagle/DraBornSea/actions/workflows/release.yml/badge.svg)](https://github.com/DrabornEagle/DraBornSea/actions/workflows/release.yml)
-
-[İmzalı APK’nın depodaki kopyası](https://github.com/DrabornEagle/DraBornSea/raw/refs/heads/main/releases/DraBornSea-v0.1.apk) · [SHA-256](releases/SHA256SUMS) · [Geliştirici rehberi](docs/DEVELOPMENT.md) · [Kaynaklar](docs/CREDITS.md)
-
-<div align="center"><b>DraBornSea</b> · <a href="https://www.draborneagle.com/">DrabornEagle</a> · <a href="mailto:support@draborneagle.com">Destek</a></div>
+[Web uygulaması](https://www.draborneagle.com/DraBornSea/) · [Sürüm notları](releases/NOTES.md) · [Geliştirici rehberi](docs/DEVELOPMENT.md) · [Kaynaklar](docs/CREDITS.md)

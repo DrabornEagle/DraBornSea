@@ -15,4 +15,4 @@ Aşağıdaki temsilî fotoğraflar [Unsplash lisansı](https://unsplash.com/lice
 | water.webp | [Su altı](https://images.unsplash.com/photo-1530053969600-caed2596d242) |
 | road.webp | [Yol](https://images.unsplash.com/photo-1469854523086-cc02fe5d8800) |
 
-Harita verileri © [OpenStreetMap katkıda bulunanlar](https://www.openstreetmap.org/copyright). Harita katmanı [Leaflet](../web/LEAFLET-LICENSE.txt) ile yüklenir. Yazı tipi [Plus Jakarta Sans](../web/FONT-LICENSE.txt). Simgeler [Lucide](https://lucide.dev/license). Arayüz [Preact](https://preactjs.com/), hesap ve veri erişimi [Supabase](https://supabase.com/), Android önizlemesi [Expo](https://expo.dev/) ve [React Native WebView](https://github.com/react-native-webview/react-native-webview) kullanır.
+Harita verileri © [OpenStreetMap katkıda bulunanlar](https://www.openstreetmap.org/copyright). Harita katmanı [Leaflet](../web/LEAFLET-LICENSE.txt) ile yüklenir. Yazı tipi [Plus Jakarta Sans](../web/FONT-LICENSE.txt). Simgeler [Lucide](https://lucide.dev/license). Arayüz [Preact](https://preactjs.com/), hesap ve veri erişimi [Supabase](https://supabase.com/) kullanır.

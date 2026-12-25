@@ -8,7 +8,7 @@ on:
         default: false
   push:
     branches: [main]
-    paths: ['src/**', 'android/**', 'web/**', 'expo/**', 'package*.json', 'scripts/**', 'tests/**', '.github/workflows/android.yml', 'releases/**']
+    paths: ['src/**', 'android/**', 'web/**', 'preview/**', 'package*.json', 'scripts/**', 'tests/**', '.github/workflows/android.yml', 'releases/**']
   pull_request:
     branches: [main]
 permissions:
@@ -34,8 +34,8 @@ jobs:
           npm test
           npm run build
           git diff --exit-code -- web/app.js
-      - name: Check Expo SDK 59 Android preview
-        working-directory: expo
+      - name: Check Android preview
+        working-directory: preview
         env:
           EXPO_NO_TELEMETRY: '1'
         run: |
@@ -75,3 +75,24 @@ jobs:
           path: android/out/DraBornSea-*.apk
           if-no-files-found: error
           retention-days: 14
+  regression:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+      - name: Test reservations, privacy, partner fees and support with disposable PostgreSQL
+        run: |
+          sudo systemctl start postgresql
+          sudo -u postgres psql -v ON_ERROR_STOP=1 < tests/postgres.sql
+          node scripts/test-db.mjs | sudo -u postgres psql -v ON_ERROR_STOP=1
+      - name: Test phone, desktop and role-specific flows
+        run: |
+          npm ci --ignore-scripts
+          npm run build
+          npm install --no-save --package-lock=false --ignore-scripts playwright@1.56.1
+          CHROME="$(command -v google-chrome)" node tests/browser.mjs

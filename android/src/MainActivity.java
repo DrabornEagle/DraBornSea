@@ -48,7 +48,7 @@ public final class MainActivity extends Activity {
         opts.setAllowFileAccess(false);
         opts.setAllowContentAccess(false);
         opts.setMixedContentMode(WebSettings.MIXED_CONTENT_NEVER_ALLOW);
-        opts.setUserAgentString(opts.getUserAgentString()+" DraBornSea/0.1 (+https://www.draborneagle.com/DraBornSea/)");
+        opts.setUserAgentString(opts.getUserAgentString()+" DraBornSea/0.2 (+https://www.draborneagle.com/DraBornSea/)");
         CookieManager.getInstance().setAcceptThirdPartyCookies(web, false);
         web.setWebViewClient(new WebViewClient(){
             @Override public WebResourceResponse shouldInterceptRequest(WebView view, WebResourceRequest request) {

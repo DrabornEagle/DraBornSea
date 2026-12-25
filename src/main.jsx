@@ -1,7 +1,13 @@
+import { Chat, Support } from './support.jsx'
+import { Languages } from './ui.jsx'
+import { storefront, share } from './store.mjs'
 import { render } from 'preact'
 import { useState, useEffect } from 'preact/hooks'
 import {
   Search,
+  Play,
+  Pause,
+  Share2,
   UserRound,
   LockKeyhole,
   MapPin,
@@ -66,11 +72,13 @@ import {
   photo,
   back,
 } from './store.mjs'
-import { defaults, match, day, advance, fresh } from './core.mjs'
+import { normalize, defaults, match, day, advance, fresh } from './core.mjs'
 import { Brand, Card, Filter, Count, Dialog, SeaMap, languageButton, categories } from './ui.jsx'
 import { Checkout, Detail, Success, Trips, Ask, Review } from './booking.jsx'
 import { Profile, Auth, Privacy, Business, Manage, GPS, Slot, Create } from './business.jsx'
 const modals = {
+  chat: Chat,
+  language: Languages,
   filter: Filter,
   auth: Auth,
   detail: Detail,
@@ -165,6 +173,7 @@ function Nav() {
     <button key={k} class={S.page === k ? 'active' : ''} onClick={() => page(k)}>
       <I />
       {label}
+      {k === 'profile' && S.mine.unread > 0 && <i class="unreadDot" />}
     </button>
   ))
   return (
@@ -259,25 +268,211 @@ function SearchBox() {
     </form>
   )
 }
+const categoriesArt = {
+  all: 'coast',
+  boat: 'sea0',
+  dive: 'dive',
+  atv: 'sea6',
+  jeep: 'sea7',
+  fly: 'sea8',
+  fish: 'fish',
+  camp: 'camp',
+  airport: 'road',
+  vip: 'vip',
+  hotel: 'hotel',
+}
 function Hero() {
+  const [index, move] = useState(0),
+    [paused, pause] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches)
+  const slides = [
+    [
+      'coast',
+      'Kemer',
+      T('Antalya’yı', 'Discover', 'Откройте'),
+      T('keşfet', 'Antalya', 'Анталью'),
+      'boat',
+      T('Tekne turları', 'Boat tours', 'Морские туры'),
+    ],
+    ['dive', 'Kaş', T('Maviye', 'Dive', 'Время'), T('dal', 'deeper', 'нырять'), 'dive', T('Dalış', 'Diving')],
+    [
+      'sea8',
+      'Alanya',
+      T('Göğe', 'Take', 'Пора'),
+      T('yüksel', 'flight', 'летать'),
+      'fly',
+      T('Yamaç paraşütü', 'Paragliding'),
+    ],
+  ]
+  useEffect(() => {
+    if (paused) return
+    const timer = setInterval(() => {
+      if (!document.hidden && !top() && !document.activeElement?.closest('.search')) move((i) => (i + 1) % 3)
+    }, 8000)
+    return () => clearInterval(timer)
+  }, [paused])
+  const [img, port, first, last, kind, cta] = slides[index]
   return (
-    <div class="hero">
-      <div>
+    <div class="hero panorama">
+      <div class="scenery" aria-hidden="true">
+        <img key={img} src={'img/' + img + '.webp'} alt="" />
+      </div>
+      <div class="caption" key={index}>
         <span class="kicker">
-          <Sun />
-          {T('ANTALYA • TÜRKİYE', 'ANTALYA • TÜRKİYE')}
+          <Sun /> {port.toLocaleUpperCase('tr-TR')} · ANTALYA
         </span>
         <h1>
-          {T('Antalya’yı', 'Discover')} <em style="margin-left:.09em">{T('keşfet', 'Antalya')}</em>
+          {first} <em>{last}</em>
         </h1>
-        <p>
-          {T(
-            'Sakin koylardan Toroslar’a, bugünkü rotanı seç.',
-            'From quiet bays to the Taurus Mountains, plan your day.',
-          )}
-        </p>
+        <button
+          class="heroLink"
+          onClick={() => {
+            S.f = { ...defaults(), kind }
+            draw()
+            document.getElementById('results')?.scrollIntoView({ behavior: 'smooth' })
+          }}
+        >
+          {cta} <ArrowUpRight />
+        </button>
+      </div>
+      <div class="slides">
+        {slides.map((s, i) => (
+          <button
+            aria-label={s[1]}
+            key={s[1]}
+            class={index === i ? 'current' : ''}
+            onClick={() => {
+              pause(true)
+              move(i)
+            }}
+          >
+            <i />
+          </button>
+        ))}
+        <button
+          aria-label={paused ? T('Oynat', 'Play', 'Пуск') : T('Duraklat', 'Pause', 'Пауза')}
+          onClick={() => pause(!paused)}
+        >
+          {paused ? <Play /> : <Pause />}
+        </button>
       </div>
       <SearchBox />
+    </div>
+  )
+}
+function Directory() {
+  const groups = new Map()
+  for (const t of match(all(), defaults())) {
+    if (!t.operator_id) continue
+    if (!groups.has(t.operator_id)) groups.set(t.operator_id, [])
+    groups.get(t.operator_id).push(t)
+  }
+  const [q, filter] = useState('')
+  const visible = [...groups.values()].filter((g) =>
+    g.some((t) => normalize(t.company + ' ' + t.port + ' ' + title(t)).includes(normalize(q))),
+  )
+  return (
+    <div class="stack directory">
+      <div class="between">
+        <h1>{T('İşletmeler', 'Operators')}</h1>
+        <button class="soft" onClick={() => page('business')}>
+          <Store />
+          {T('Başvuru', 'Apply', 'Заявка')}
+        </button>
+      </div>
+      <input
+        type="search"
+        placeholder={T(
+          'İşletme, bölge veya tur ara',
+          'Find a company, area or tour',
+          'Компания, район или тур',
+        )}
+        value={q}
+        onInput={(e) => filter(e.target.value)}
+      />
+      <div class="grid">
+        {visible.map((g) => (
+          <button key={g[0].operator_id} class="shop" onClick={() => storefront(g[0].operator_id)}>
+            <img alt="" src={photo(g[0].images[0], g[0].demo)} />
+            <span>
+              <small>
+                {g[0].demo ? T('Örnek işletme', 'Demo operator', 'Пример компании') : g[0].region}
+              </small>
+              <h3>{g[0].company}</h3>
+              <small>
+                {g.length} {T('deneyim', 'activities', 'вариантов')} ·{' '}
+                {[...new Set(g.map((t) => t.port))].join(' / ')}
+              </small>
+            </span>
+            <ArrowUpRight />
+          </button>
+        ))}
+      </div>
+      {!visible.length && <p>{T('Bu seçimlere uygun sonuç yok.', 'No matching results.')}</p>}
+    </div>
+  )
+}
+function Operator() {
+  const [kind, change] = useState('all')
+  const group = match(all(), defaults()).filter((t) => t.operator_id === S.operator)
+  const t = group[0],
+    kinds = ['all', ...new Set(group.map((x) => x.kind))]
+  return (
+    <div class="stack">
+      <div class="between">
+        <button class="link" onClick={() => page('directory')}>
+          <ChevronLeft />
+          {T('İşletmeler', 'Operators')}
+        </button>
+        {t && (
+          <button
+            class="soft"
+            onClick={() => share({ title: t.company, storefront: true, id: t.operator_id })}
+          >
+            <Share2 />
+            {T('Paylaş', 'Share')}
+          </button>
+        )}
+      </div>
+      {t ? (
+        <>
+          <div
+            class="storehead"
+            style={{
+              backgroundImage:
+                'linear-gradient(92deg,#041935ed,#09254066),url("' + photo(t.images[0], t.demo) + '")',
+            }}
+          >
+            <span class="eyebrow">
+              <Store />
+              {t.demo
+                ? T('Örnek işletme', 'Demo operator', 'Пример компании')
+                : T('İşletme', 'Operator', 'Организатор')}
+            </span>
+            <h1>{t.company}</h1>
+            <span>
+              {t.region || [...new Set(group.map((x) => x.port))].join(' · ')} · {group.length}{' '}
+              {T('deneyim', 'activities', 'вариантов')}
+            </span>
+          </div>
+          {t.about && <p>{t.about}</p>}
+          <div class="pills">
+            {kinds.map((k) => (
+              <button class={kind === k ? 'on' : ''} onClick={() => change(k)}>
+                {categories()[k][1]}
+              </button>
+            ))}
+          </div>
+          <div class="grid">
+            {group
+              .filter((x) => kind === 'all' || x.kind === kind)
+              .map((x) => (
+                <Card key={x.id} t={x} />
+              ))}
+          </div>
+        </>
+      ) : (
+        <p>{T('Şu anda uygun ilan yok.', 'No available listings.', 'Нет доступных предложений.')}</p>
+      )}
     </div>
   )
 }
@@ -291,14 +486,17 @@ function Categories() {
       >
         {Object.entries(categories()).map(([k, [Icon, label]]) => (
           <button key={k} class={S.f.kind === k ? 'active' : ''} onClick={() => update({ kind: k })}>
-            <Icon />
+            <span class="catPic">
+              <img src={'img/' + categoriesArt[k] + '.webp'} alt="" />
+              <Icon />
+            </span>
             {label}
           </button>
         ))}
       </div>
       <button
         class="round"
-        aria-label="Kaydır"
+        aria-label={T('Kaydır', 'Scroll', 'Прокрутить')}
         onClick={(e) =>
           e.currentTarget.previousElementSibling.scrollBy({ left: right ? -660 : 440, behavior: 'smooth' })
         }
@@ -377,6 +575,16 @@ function Explore({ map = false }) {
         </div>
       ) : (
         <Hero />
+      )}
+      {!map && (
+        <div class="shortcut between">
+          <h3>{T('Deneyimler', 'Experiences', 'Впечатления')}</h3>
+          <button class="link" onClick={() => page('directory')}>
+            <Store />
+            {T('İşletmeler', 'Operators')}
+            <ChevronRight />
+          </button>
+        </div>
       )}
       <Categories />
       <div id="results">
@@ -545,8 +753,21 @@ function Saved() {
 function App() {
   const layer = top(),
     Modal = modals[layer],
-    Page = { saved: Saved, trips: Trips, profile: Profile, business: Business, manage: Manage }[S.page]
+    Page = {
+      operator: Operator,
+      directory: Directory,
+      support: Support,
+      saved: Saved,
+      trips: Trips,
+      profile: Profile,
+      business: Business,
+      manage: Manage,
+    }[S.page]
   document.documentElement.lang = S.lang
+  document.documentElement.dataset.theme = S.page === 'city' ? 'azure' : S.theme
+  document.querySelector('meta[name="theme-color"]').content =
+    { midnight: '#061427', coral: '#92243a', azure: '#0733b5' }[document.documentElement.dataset.theme] ||
+    '#0733b5'
   document.body.classList.toggle('locked', !!layer)
   return (
     <>
@@ -558,9 +779,9 @@ function App() {
           <main key={S.page} class={'frame ' + (Page ? 'subpage' : '')}>
             {Page ? <Page /> : <Explore map={S.page === 'map'} />}
             <footer class="between">
-              <small>DraBornSea · v0.1</small>
+              <small>DraBornSea · v0.2</small>
               <button onClick={() => sheet('privacy')}>{T('Gizlilik ve yardım', 'Privacy & help')}</button>
-              <button onClick={() => (S.user ? page('business') : sheet('auth'))}>
+              <button onClick={() => page('directory')}>
                 <Store />
                 {T('İşletmeler', 'Operators')}
               </button>
@@ -577,7 +798,7 @@ function App() {
       {S.shareId && (
         <button class="sharing" onClick={() => page('business')}>
           <Navigation />
-          Konum paylaşılıyor
+          {T('Konum paylaşılıyor', 'Sharing location', 'Геолокация включена')}
         </button>
       )}
     </>
