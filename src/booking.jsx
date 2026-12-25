@@ -150,9 +150,9 @@ export function Detail() {
             <i />
             {t.lang}
           </div>
-          <ByOperator t={t}/>
+          <ByOperator t={t} />
           {t.demo && <Trial />}
-          <p class="copy">{T(t.info,t.english||t.info,t.russian||t.info)}</p>
+          <p class="copy">{T(t.info, t.english || t.info, t.russian || t.info)}</p>
           <h3>{T('Rota ve buluşma', 'Itinerary & meeting')}</h3>
           <div class="path">
             {[t.port, ...t.route.split(/[•,→]/)].map((x, i) => (
@@ -191,7 +191,13 @@ export function Detail() {
                   <Star fill="currentColor" />
                   {v.stars} · {t.demo ? T('Örnek', 'Demo') : T('Katılımcı', 'Verified guest')}
                 </b>
-                <p>{T(v.comment,v.en||v.comment,t.demo?'Легко нашли место встречи. Вышли вовремя.':v.comment)}</p>
+                <p>
+                  {T(
+                    v.comment,
+                    v.en || v.comment,
+                    t.demo ? 'Легко нашли место встречи. Вышли вовремя.' : v.comment,
+                  )}
+                </p>
               </div>
             ))}
           </div>
@@ -223,7 +229,7 @@ export function Detail() {
             <b class={s.left <= 3 ? 'warn' : 'ok'}>
               {s.left <= 3
                 ? T('Son ' + s.left + ' yer kaldı', s.left + ' left')
-                : T(s.left + ' yer müsait', s.left + ' available','Свободных мест — '+s.left)}
+                : T(s.left + ' yer müsait', s.left + ' available', 'Свободных мест — ' + s.left)}
             </b>
           )}
           <div class="between">
@@ -297,7 +303,10 @@ export function Checkout() {
           slot: id,
           tour: t.id,
           title: t.title,
-          en: t.en,ru:t.ru,company:t.company,operator_id:t.operator_id,
+          en: t.en,
+          ru: t.ru,
+          company: t.company,
+          operator_id: t.operator_id,
           images: t.images,
           departure: s.departure,
           quantity: qty,
@@ -358,7 +367,12 @@ export function Checkout() {
               <Trial />
             ) : (
               <>
-                {['vip','hotel'].includes(t.kind)&&<label>{T('Toplam kişi sayısı','Total guests','Всего гостей')}<input required min={qty} max={1000} defaultValue={qty} type="number" name="customers"/></label>}
+                {['vip', 'hotel'].includes(t.kind) && (
+                  <label>
+                    {T('Toplam kişi sayısı', 'Total guests', 'Всего гостей')}
+                    <input required min={qty} max={1000} defaultValue={qty} type="number" name="customers" />
+                  </label>
+                )}
                 <label>
                   {T('Ad soyad', 'Full name')}
                   <input name="name" required minLength={3} maxLength={80} autoComplete="name" />

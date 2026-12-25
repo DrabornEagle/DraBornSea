@@ -29,7 +29,8 @@ import {
   Navigation,
   LocateFixed,
   ChevronRight,
-  ShieldCheck,Store,
+  ShieldCheck,
+  Store,
 } from 'lucide-preact'
 import {
   S,
@@ -45,7 +46,9 @@ import {
   unit,
   draw,
   back,
-  language,sheet,storefront,
+  language,
+  sheet,
+  storefront,
   update,
   page,
   select,
@@ -64,8 +67,8 @@ export const categories = () => ({
   all: [LayoutGrid, T('Tümü', 'All')],
   boat: [Sailboat, T('Tekne turları', 'Boat tours')],
   dive: [Waves, T('Dalış', 'Diving')],
-  atv: [Motorbike, T('ATV Safari','ATV Safari','Квадроциклы')],
-  jeep: [CarFront, T('Jeep Safari','Jeep Safari','Джип-сафари')],
+  atv: [Motorbike, T('ATV Safari', 'ATV Safari', 'Квадроциклы')],
+  jeep: [CarFront, T('Jeep Safari', 'Jeep Safari', 'Джип-сафари')],
   fly: [Wind, T('Yamaç paraşütü', 'Paragliding')],
   fish: [Fish, T('Balık avı', 'Fishing')],
   camp: [TentTree, T('Kamp', 'Camping')],
@@ -74,20 +77,55 @@ export const categories = () => ({
   hotel: [Hotel, T('Otel', 'Hotel')],
 })
 export const languageButton = () => (
-  <button class="lang" onClick={()=>sheet('language')} aria-label={T('Dil seç','Choose language','Выбор языка')}>
-    <Globe />{S.lang.toUpperCase()}
+  <button
+    class="lang"
+    onClick={() => sheet('language')}
+    aria-label={T('Dil seç', 'Choose language', 'Выбор языка')}
+  >
+    <Globe />
+    {S.lang.toUpperCase()}
   </button>
 )
-export function Languages(){
- return <Dialog label={T('Dil seç','Choose language','Выбор языка')}><div class="pad stack">
- {Object.entries({tr:'Türkçe',en:'English',ru:'Русский'}).map(([id,name])=><button class={'languageChoice '+(S.lang===id?'chosen':'')} key={id} onClick={()=>{language(id);back()}}><span>{id.toUpperCase()}</span>{name}{S.lang===id&&<Check/>}</button>)}
- </div></Dialog>
+export function Languages() {
+  return (
+    <Dialog label={T('Dil seç', 'Choose language', 'Выбор языка')}>
+      <div class="pad stack">
+        {Object.entries({ tr: 'Türkçe', en: 'English', ru: 'Русский' }).map(([id, name]) => (
+          <button
+            class={'languageChoice ' + (S.lang === id ? 'chosen' : '')}
+            key={id}
+            onClick={() => {
+              language(id)
+              back()
+            }}
+          >
+            <span>{id.toUpperCase()}</span>
+            {name}
+            {S.lang === id && <Check />}
+          </button>
+        ))}
+      </div>
+    </Dialog>
+  )
 }
-export function ByOperator({t}){
- if(!t.operator_id)return <strong>{t.company}</strong>
- return <button class="operatorLink" type="button" onClick={()=>storefront(t.operator_id)}>
- <span><Store/></span><div><small>{t.demo?T('Örnek işletme','Demo operator','Пример компании'):T('İşletme','Operator','Организатор')}</small><b>{t.company}</b></div><ChevronRight/>
- </button>
+export function ByOperator({ t }) {
+  if (!t.operator_id) return <strong>{t.company}</strong>
+  return (
+    <button class="operatorLink" type="button" onClick={() => storefront(t.operator_id)}>
+      <span>
+        <Store />
+      </span>
+      <div>
+        <small>
+          {t.demo
+            ? T('Örnek işletme', 'Demo operator', 'Пример компании')
+            : T('İşletme', 'Operator', 'Организатор')}
+        </small>
+        <b>{t.company}</b>
+      </div>
+      <ChevronRight />
+    </button>
+  )
 }
 export const Brand = ({ hero = false }) => (
   <button
@@ -207,7 +245,11 @@ export function Card({ t }) {
       <button class="cover" onClick={() => select(t)} aria-label={title(t)}>
         <img src={photo(t.images[0], t.demo)} alt="" loading="lazy" />
         <div class="flags">
-          {s.left <= 3 && <span class="few">{T('Son ' + s.left + ' yer', 'Only ' + s.left + ' left','Осталось мест — '+s.left)}</span>}
+          {s.left <= 3 && (
+            <span class="few">
+              {T('Son ' + s.left + ' yer', 'Only ' + s.left + ' left', 'Осталось мест — ' + s.left)}
+            </span>
+          )}
           {t.demo ? (
             <span>{T('Örnek', 'Demo')}</span>
           ) : t.promo ? (
@@ -231,7 +273,7 @@ export function Card({ t }) {
         )}
       </button>
       <Favorite t={t} />
-      {S.page!=='operator'&&<ByOperator t={t}/>}
+      {S.page !== 'operator' && <ByOperator t={t} />}
       <button class="body" onClick={() => select(t)}>
         <div class="between">
           <small>
@@ -464,7 +506,9 @@ export function SeaMap({ items, point, change }) {
               {active.demo ? T('Örnek · ', 'Demo · ') : ''}
               {fresh(active.gps) ? T('Canlı konum', 'Live position') : active.port}
             </small>
-            <b>{title(active)} · {active.company}</b>
+            <b>
+              {title(active)} · {active.company}
+            </b>
             <small>
               {when(active.best.departure)} · {money(active.best.price)}
             </small>

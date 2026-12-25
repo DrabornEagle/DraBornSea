@@ -25,10 +25,13 @@ const blank = () => ({
   campaigns: [],
   partners: [],
   partner: null,
-  sales: [],unread:0,admin: false,
+  sales: [],
+  unread: 0,
+  admin: false,
 })
 export const S = {
-  lang: get('lang', 'tr'),theme:get('theme','azure'),
+  lang: get('lang', 'tr'),
+  theme: get('theme', 'azure'),
   page: get('city', false) ? 'home' : 'city',
   layers: [],
   f: defaults(),
@@ -48,8 +51,8 @@ export const S = {
   sync: 0,
   shareId: '',
 }
-export const T = (tr,en,ru) => S.lang === 'ru' ? (ru ?? russian[en] ?? en) : S.lang==='en'?en:tr
-export const title = (t) => T(t.title,t.en||t.title,t.ru||t.title)
+export const T = (tr, en, ru) => (S.lang === 'ru' ? (ru ?? russian[en] ?? en) : S.lang === 'en' ? en : tr)
+export const title = (t) => T(t.title, t.en || t.title, t.ru || t.title)
 export const dateText = (d) =>
   new Date(at(d, '12:00')).toLocaleDateString(T('tr-TR', 'en-GB'), {
     day: 'numeric',
@@ -143,7 +146,7 @@ export function back() {
     S.page = 'home'
     window.scrollTo(0, 0)
   } else return false
-  if(top()!=='auth') S.intent=''
+  if (top() !== 'auth') S.intent = ''
   draw()
   return true
 }
@@ -185,7 +188,7 @@ export async function call(op, p = {}) {
 }
 export function explain(error) {
   const dict = {
-    MESSAGE:T('1–2000 karakter yaz.', 'Enter 1–2000 characters.','Введите от 1 до 2000 символов.'),
+    MESSAGE: T('1–2000 karakter yaz.', 'Enter 1–2000 characters.', 'Введите от 1 до 2000 символов.'),
     'Invalid login credentials': T('E-posta veya şifre hatalı.', 'Incorrect email or password.'),
     'User already registered': T(
       'Bu e-posta kayıtlı. Giriş yapmayı dene.',
@@ -204,10 +207,18 @@ export function explain(error) {
     UNAVAILABLE: T('Bu ilan için talep oluşturulamıyor.', 'Booking unavailable.'),
     INVALID: T('İşlem artık geçerli değil.', 'This action is no longer valid.'),
     FORBIDDEN: T('Bu işlem için yetkin yok.', 'Permission denied.'),
-    CAPACITY: T('Kapasite dolu koltuk sayısından düşük olamaz.', 'Capacity cannot be below seats taken.', 'Вместимость меньше числа занятых мест.'),
-    PHOTOS: T('1–5 geçerli fotoğraf yükle.','Upload 1–5 photos.','Загрузите 1–5 фотографий.'),
+    CAPACITY: T(
+      'Kapasite dolu koltuk sayısından düşük olamaz.',
+      'Capacity cannot be below seats taken.',
+      'Вместимость меньше числа занятых мест.',
+    ),
+    PHOTOS: T('1–5 geçerli fotoğraf yükle.', 'Upload 1–5 photos.', 'Загрузите 1–5 фотографий.'),
     GEO: T('Konum alınamadı. İzinleri kontrol et.', 'Location unavailable. Check permissions.'),
-    PHOTO_SIZE: T('Fotoğraf okunamadı. 12 MB altı JPG, PNG veya WebP seç.','Choose a JPG, PNG or WebP up to 12 MB.','Выберите JPG, PNG или WebP до 12 МБ.'),
+    PHOTO_SIZE: T(
+      'Fotoğraf okunamadı. 12 MB altı JPG, PNG veya WebP seç.',
+      'Choose a JPG, PNG or WebP up to 12 MB.',
+      'Выберите JPG, PNG или WebP до 12 МБ.',
+    ),
   }
   return (
     dict[error.message] ||
@@ -248,7 +259,7 @@ export async function refresh() {
     if (seq !== request || uid !== S.user?.id) return
     if (r.error) throw r.error
     S.list = r.data || []
-    if (m) S.mine = {...blank(),...m,partner:m.partner?.uid ? m.partner:null}
+    if (m) S.mine = { ...blank(), ...m, partner: m.partner?.uid ? m.partner : null }
     S.online = true
     S.sync = Date.now()
   } catch {
@@ -282,7 +293,7 @@ export function init(redraw) {
     const next = session?.user ?? null
     if (next?.id !== S.user?.id) {
       S.mine = blank()
-      S.thread=null
+      S.thread = null
       stopLive()
       if (!next) S.layers = []
     }
@@ -300,12 +311,11 @@ export function init(redraw) {
   }, 20000)
   draw()
   refresh().then(async () => {
-    if(company) {
-      if(!S.list.length && !company.startsWith('demo-'))await refresh()
+    if (company) {
+      if (!S.list.length && !company.startsWith('demo-')) await refresh()
       history.replaceState({}, '', location.pathname)
       storefront(company)
-    }
-    else if (ref) {
+    } else if (ref) {
       if (!current() && !S.list.length && !ref.startsWith('example-')) await refresh()
       const t = all().find((t) => t.id === ref)
       history.replaceState({}, '', location.pathname)
@@ -315,7 +325,7 @@ export function init(redraw) {
   })
 }
 export function share(t) {
-  const url = site + (t.storefront?'?isletme=':'?tur=') + encodeURIComponent(t.id)
+  const url = site + (t.storefront ? '?isletme=' : '?tur=') + encodeURIComponent(t.id)
   if (navigator.share) navigator.share({ title: title(t), url }).catch(() => {})
   else
     navigator.clipboard

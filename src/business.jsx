@@ -1,8 +1,8 @@
 import { Report } from './dashboard.jsx'
-export {Manage} from './dashboard.jsx'
-import {SupportButton,openSupport} from './support.jsx'
-import {liked,trips,all,storefront} from './store.mjs'
-import {Palette,MessagesSquare,ChevronLeft,ArrowUpRight,Ticket,Sun,Moon,Sunset} from 'lucide-preact'
+export { Manage } from './dashboard.jsx'
+import { SupportButton, openSupport } from './support.jsx'
+import { liked, trips, all, storefront } from './store.mjs'
+import { Palette, MessagesSquare, ChevronLeft, ArrowUpRight, Ticket, Sun, Moon, Sunset } from 'lucide-preact'
 import { useState, useRef } from 'preact/hooks'
 import {
   S,
@@ -77,9 +77,10 @@ export function Auth() {
       }
       S.user = result.user
       await refresh()
-      const next = S.layers.at(-2),intent=S.intent
+      const next = S.layers.at(-2),
+        intent = S.intent
       back()
-      if(intent==='support')openSupport()
+      if (intent === 'support') openSupport()
       else if (next === 'detail' && S.booking) sheet('checkout')
       else if (S.page === 'city') {
         put('city', true)
@@ -134,34 +135,152 @@ export function Auth() {
     </Dialog>
   )
 }
-export function Profile(){
- const themes={azure:[Sun,T('Akdeniz','Azure','Лазурь')],midnight:[Moon,T('Gece','Midnight','Ночь')],coral:[Sunset,T('Mercan','Coral','Коралл')]}
- const business=S.mine.partner
- return <div class="profilePage">
- <section class="passport">
- <div class="between"><span class="eyebrow"><Anchor/> DraBornSea</span><button class="changeCity" onClick={()=>page('city')}><MapPin/>Antalya<ChevronRight/></button></div>
- <div class="identity"><span>{S.user?S.user.email?.[0].toUpperCase():<UserRound/>}</span><div><small>{S.mine.admin?T('Yönetici','Administrator','Администратор'):T('Profilim','My profile')}</small><h2>{S.user?.email||T('Misafir','Guest')}</h2></div></div>
- {!S.user&&<button class="sign" onClick={()=>sheet('auth')}>{T('Giriş yap','Sign in')}<ArrowRight/></button>}
- <div class="profileStats">
- <button onClick={()=>page('saved')}><Heart/><span><strong>{liked().length}</strong><small>{T('Favoriler','Saved')}</small></span><ChevronRight/></button>
- <button onClick={()=>page('trips')}><Ticket/><span><strong>{trips().length}</strong><small>{T('Seyahatlerim','My trips')}</small></span><ChevronRight/></button>
- </div></section>
- <div class="profileActions stack">
- {S.mine.admin&&<button class="adminLink" onClick={()=>page('manage')}><ShieldCheck/>{T('Yönetim paneli','Admin panel','Управление')}<ChevronRight/></button>}
- <button class="partnerLink" onClick={()=>page('business')}><span><Store/></span>
- <div><b>{business?T('İşletme paneli','Operator centre'):T('İşletme başvurusu','Operator application','Заявка организатора')}</b>
- <small>{business?.company||T('Tur ve aktivitelerini yayımla','Publish your activities','Разместите свои туры')}</small></div><ArrowUpRight/></button>
- <SupportButton/>
- </div>
- <section class="panel stylebox stack"><div class="between"><h3><Palette/>{T('Görünüm','Appearance','Оформление')}</h3>{languageButton()}</div>
- <div class="palettes">{Object.entries(themes).map(([id,[Icon,name]])=><button key={id} class={id} aria-pressed={S.theme===id} onClick={()=>{S.theme=id;put('theme',id);draw()}}><span><Icon/>{S.theme===id&&<Check/>}</span>{name}</button>)}</div></section>
- <div class="menu settings">
- <button onClick={()=>page('directory')}><Store/><b>{T('İşletmeler','Operators')}</b><ChevronRight/></button>
- <button onClick={()=>sheet('language')}><Globe/><b>{T('Dil','Language','Язык')}</b><small>{({ru:'Русский',en:'English',tr:'Türkçe'})[S.lang]}</small><ChevronRight/></button>
- <button onClick={()=>sheet('privacy')}><Shield/><b>{T('Gizlilik ve yardım','Privacy & support')}</b><ChevronRight/></button>
- {S.user&&<button onClick={()=>action(async()=>{stopLive();const {error}=await api.auth.signOut({scope:'local'});if(error)throw error;page('home')})}><LogOut/><b>{T('Çıkış yap','Sign out')}</b><ChevronRight/></button>}
- </div>
- </div>
+export function Profile() {
+  const themes = {
+    azure: [Sun, T('Akdeniz', 'Azure', 'Лазурь')],
+    midnight: [Moon, T('Gece', 'Midnight', 'Ночь')],
+    coral: [Sunset, T('Mercan', 'Coral', 'Коралл')],
+  }
+  const business = S.mine.partner
+  return (
+    <div class="profilePage">
+      <section class="passport">
+        <div class="between">
+          <span class="eyebrow">
+            <Anchor /> DraBornSea
+          </span>
+          <button class="changeCity" onClick={() => page('city')}>
+            <MapPin />
+            Antalya
+            <ChevronRight />
+          </button>
+        </div>
+        <div class="identity">
+          <span>{S.user ? S.user.email?.[0].toUpperCase() : <UserRound />}</span>
+          <div>
+            <small>
+              {S.mine.admin ? T('Yönetici', 'Administrator', 'Администратор') : T('Profilim', 'My profile')}
+            </small>
+            <h2>{S.user?.email || T('Misafir', 'Guest')}</h2>
+          </div>
+        </div>
+        {!S.user && (
+          <button class="sign" onClick={() => sheet('auth')}>
+            {T('Giriş yap', 'Sign in')}
+            <ArrowRight />
+          </button>
+        )}
+        <div class="profileStats">
+          <button onClick={() => page('saved')}>
+            <Heart />
+            <span>
+              <strong>{liked().length}</strong>
+              <small>{T('Favoriler', 'Saved')}</small>
+            </span>
+            <ChevronRight />
+          </button>
+          <button onClick={() => page('trips')}>
+            <Ticket />
+            <span>
+              <strong>{trips().length}</strong>
+              <small>{T('Seyahatlerim', 'My trips')}</small>
+            </span>
+            <ChevronRight />
+          </button>
+        </div>
+      </section>
+      <div class="profileActions stack">
+        {S.mine.admin && (
+          <button class="adminLink" onClick={() => page('manage')}>
+            <ShieldCheck />
+            {T('Yönetim paneli', 'Admin panel', 'Управление')}
+            <ChevronRight />
+          </button>
+        )}
+        <button class="partnerLink" onClick={() => page('business')}>
+          <span>
+            <Store />
+          </span>
+          <div>
+            <b>
+              {business
+                ? T('İşletme paneli', 'Operator centre')
+                : T('İşletme başvurusu', 'Operator application', 'Заявка организатора')}
+            </b>
+            <small>
+              {business?.company ||
+                T('Tur ve aktivitelerini yayımla', 'Publish your activities', 'Разместите свои туры')}
+            </small>
+          </div>
+          <ArrowUpRight />
+        </button>
+        <SupportButton />
+      </div>
+      <section class="panel stylebox stack">
+        <div class="between">
+          <h3>
+            <Palette />
+            {T('Görünüm', 'Appearance', 'Оформление')}
+          </h3>
+          {languageButton()}
+        </div>
+        <div class="palettes">
+          {Object.entries(themes).map(([id, [Icon, name]]) => (
+            <button
+              key={id}
+              class={id}
+              aria-pressed={S.theme === id}
+              onClick={() => {
+                S.theme = id
+                put('theme', id)
+                draw()
+              }}
+            >
+              <span>
+                <Icon />
+                {S.theme === id && <Check />}
+              </span>
+              {name}
+            </button>
+          ))}
+        </div>
+      </section>
+      <div class="menu settings">
+        <button onClick={() => page('directory')}>
+          <Store />
+          <b>{T('İşletmeler', 'Operators')}</b>
+          <ChevronRight />
+        </button>
+        <button onClick={() => sheet('language')}>
+          <Globe />
+          <b>{T('Dil', 'Language', 'Язык')}</b>
+          <small>{{ ru: 'Русский', en: 'English', tr: 'Türkçe' }[S.lang]}</small>
+          <ChevronRight />
+        </button>
+        <button onClick={() => sheet('privacy')}>
+          <Shield />
+          <b>{T('Gizlilik ve yardım', 'Privacy & support')}</b>
+          <ChevronRight />
+        </button>
+        {S.user && (
+          <button
+            onClick={() =>
+              action(async () => {
+                stopLive()
+                const { error } = await api.auth.signOut({ scope: 'local' })
+                if (error) throw error
+                page('home')
+              })
+            }
+          >
+            <LogOut />
+            <b>{T('Çıkış yap', 'Sign out')}</b>
+            <ChevronRight />
+          </button>
+        )}
+      </div>
+    </div>
+  )
 }
 export function Privacy() {
   return (
@@ -185,7 +304,14 @@ export function Privacy() {
             'Track reservations in My trips. No card details are collected. Contact us for deletion, reports and support.',
           )}
         </p>
-        <p>{T('Destek mesajların ve hesap adın yönetici tarafından görülebilir.','The administrator can see your support messages and username.','Администратор видит ваши сообщения в поддержку и имя аккаунта.')}</p><SupportButton/>
+        <p>
+          {T(
+            'Destek mesajların ve hesap adın yönetici tarafından görülebilir.',
+            'The administrator can see your support messages and username.',
+            'Администратор видит ваши сообщения в поддержку и имя аккаунта.',
+          )}
+        </p>
+        <SupportButton />
         <a class="link" href="mailto:support@draborneagle.com?subject=DraBornSea">
           <Mail />
           support@draborneagle.com
@@ -199,9 +325,21 @@ export function Business() {
   const { partner: o, owned, inbox } = S.mine
   return (
     <div class="stack workspace">
-      <button class="link" onClick={()=>page('profile')}><ChevronLeft/>{T('Profilim','My profile')}</button>
-      <div class="adminhead"><span><Store/>DraBornSea</span>
-      <h1>{!o ? T('İşletme başvurusu','Operator application','Заявка организатора'):T('İşletme paneli','Operator centre')}</h1></div>
+      <button class="link" onClick={() => page('profile')}>
+        <ChevronLeft />
+        {T('Profilim', 'My profile')}
+      </button>
+      <div class="adminhead">
+        <span>
+          <Store />
+          DraBornSea
+        </span>
+        <h1>
+          {!o
+            ? T('İşletme başvurusu', 'Operator application', 'Заявка организатора')
+            : T('İşletme paneli', 'Operator centre')}
+        </h1>
+      </div>
       {!o ? (
         <form
           class="panel stack narrow"
@@ -210,31 +348,64 @@ export function Business() {
             action(() => change('apply', v))
           }}
         >
-          <h3>{T('İşletmeni kaydet','Register your business','Регистрация компании')}</h3>
-          <p>{T('Yönetici onayından sonra ilan ve seans ekleyebilirsin. İşletme adı, bölge ve tanıtım herkese, telefonun ise rezervasyon yapan müşterilere gösterilir.','Once approved, add listings and time slots. Your name, area and description are public. Only customers who book see your phone number.','После одобрения добавляйте туры и сеансы. Название, регион и описание публичны. Телефон виден клиентам после бронирования.')}</p>
-          {!S.user?<button type="button" class="primary" onClick={()=>sheet('auth')}>{T('Başvuru için giriş yap','Sign in to apply','Войти и подать заявку')}<ArrowRight/></button>:S.online===false?<button type="button" class="soft" onClick={refresh}>{T('Bağlantı yok. Tekrar dene.','Offline. Retry.')}</button>:<>
-          <label>{T('İşletme adı','Business name','Название компании')}
-            <input name="company" minLength="2" maxLength="80" required />
-          </label>
-          <label>
-            {T('İşletme telefonu','Business phone','Телефон компании')}
-            <input
-              pattern="[+0-9 \(\)\-]{8,24}"
-              type="tel"
-              name="phone"
-              minLength="8"
-              maxLength="24"
-              required
-            />
-          </label>
-          <label>{T('Hizmet bölgesi','Area','Район обслуживания')}<input name="region" required minLength="2" maxLength="80" placeholder="Kaş, Antalya"/></label>
-          <label>{T('İşletme tanıtımı','Business description','Описание компании')}<textarea required minLength="10" maxLength="600" rows="4" name="about"/></label>
-          <button class="primary" disabled={S.busy}>{T('Başvuruyu gönder','Submit application','Отправить заявку')} <ArrowRight /></button></>}
+          <h3>{T('İşletmeni kaydet', 'Register your business', 'Регистрация компании')}</h3>
+          <p>
+            {T(
+              'Yönetici onayından sonra ilan ve seans ekleyebilirsin. İşletme adı, bölge ve tanıtım herkese, telefonun ise rezervasyon yapan müşterilere gösterilir.',
+              'Once approved, add listings and time slots. Your name, area and description are public. Only customers who book see your phone number.',
+              'После одобрения добавляйте туры и сеансы. Название, регион и описание публичны. Телефон виден клиентам после бронирования.',
+            )}
+          </p>
+          {!S.user ? (
+            <button type="button" class="primary" onClick={() => sheet('auth')}>
+              {T('Başvuru için giriş yap', 'Sign in to apply', 'Войти и подать заявку')}
+              <ArrowRight />
+            </button>
+          ) : S.online === false ? (
+            <button type="button" class="soft" onClick={refresh}>
+              {T('Bağlantı yok. Tekrar dene.', 'Offline. Retry.')}
+            </button>
+          ) : (
+            <>
+              <label>
+                {T('İşletme adı', 'Business name', 'Название компании')}
+                <input name="company" minLength="2" maxLength="80" required />
+              </label>
+              <label>
+                {T('İşletme telefonu', 'Business phone', 'Телефон компании')}
+                <input
+                  pattern="[+0-9 \(\)\-]{8,24}"
+                  type="tel"
+                  name="phone"
+                  minLength="8"
+                  maxLength="24"
+                  required
+                />
+              </label>
+              <label>
+                {T('Hizmet bölgesi', 'Area', 'Район обслуживания')}
+                <input name="region" required minLength="2" maxLength="80" placeholder="Kaş, Antalya" />
+              </label>
+              <label>
+                {T('İşletme tanıtımı', 'Business description', 'Описание компании')}
+                <textarea required minLength="10" maxLength="600" rows="4" name="about" />
+              </label>
+              <button class="primary" disabled={S.busy}>
+                {T('Başvuruyu gönder', 'Submit application', 'Отправить заявку')} <ArrowRight />
+              </button>
+            </>
+          )}
         </form>
       ) : o.status !== 'active' ? (
         <p class="notice">
           {o.company} ·{' '}
-          {o.status === 'pending' ? T('Başvurun inceleniyor.','Application under review.','Заявка на рассмотрении.') : T('İşletmen pasif. Destekle iletişime geç.','Your business is suspended. Contact support.','Работа компании приостановлена. Обратитесь в поддержку.')}
+          {o.status === 'pending'
+            ? T('Başvurun inceleniyor.', 'Application under review.', 'Заявка на рассмотрении.')
+            : T(
+                'İşletmen pasif. Destekle iletişime geç.',
+                'Your business is suspended. Contact support.',
+                'Работа компании приостановлена. Обратитесь в поддержку.',
+              )}
         </p>
       ) : (
         <>
@@ -248,22 +419,28 @@ export function Business() {
               }}
             >
               <Plus />
-              {T('İlan ekle','Add listing','Добавить')}
+              {T('İlan ekle', 'Add listing', 'Добавить')}
             </button>
           </div>
-          {all().some(t=>t.operator_id===o.public_id)&&<button class="link" onClick={()=>storefront(o.public_id)}>{T('İşletme sayfam','Public profile','Страница компании')} <ArrowUpRight/></button>}
-          <Report company={o}/>
+          {all().some((t) => t.operator_id === o.public_id) && (
+            <button class="link" onClick={() => storefront(o.public_id)}>
+              {T('İşletme sayfam', 'Public profile', 'Страница компании')} <ArrowUpRight />
+            </button>
+          )}
+          <Report company={o} />
           <div class="pills">
             <button class={tab === 'sales' ? 'on' : ''} onClick={() => set('sales')}>
-              {T('Rezervasyonlar','Bookings','Бронирования')} ({inbox.length})
+              {T('Rezervasyonlar', 'Bookings', 'Бронирования')} ({inbox.length})
             </button>
             <button class={tab === 'tours' ? 'on' : ''} onClick={() => set('tours')}>
-              {T('İlanlarım','My listings','Мои туры')} ({owned.length})
+              {T('İlanlarım', 'My listings', 'Мои туры')} ({owned.length})
             </button>
           </div>
           {tab === 'sales' ? (
             <div class="ticketgrid">
-              {!inbox.length && <p>{T('Henüz rezervasyon yok.','No bookings yet.','Бронирований пока нет.')}</p>}
+              {!inbox.length && (
+                <p>{T('Henüz rezervasyon yok.', 'No bookings yet.', 'Бронирований пока нет.')}</p>
+              )}
               {inbox.map((b) => (
                 <div key={b.id} class="ticket stack">
                   <div class="between">
@@ -271,7 +448,7 @@ export function Business() {
                     <span class={'status ' + b.state}>{stateText(b.state)}</span>
                   </div>
                   <h3>
-                    {b.title} · {b.quantity} {T('adet','units')} · {b.customers} {T('kişi','guests')}
+                    {b.title} · {b.quantity} {T('adet', 'units')} · {b.customers} {T('kişi', 'guests')}
                   </h3>
                   <b>{when(b.departure)}</b>
                   <a href={'tel:' + b.phone} class="link">
@@ -279,28 +456,32 @@ export function Business() {
                     {b.name} · {b.phone}
                   </a>
                   {b.pickup && <p>Transfer · {b.pickup}</p>}
-                  {b.insurance && <p>{T('Sigorta teklifi istiyor','Insurance quote requested','Запрос страховки')}</p>}
+                  {b.insurance && (
+                    <p>{T('Sigorta teklifi istiyor', 'Insurance quote requested', 'Запрос страховки')}</p>
+                  )}
                   <p>{b.note}</p>
                   <div class="between">
                     <b>{money(b.total)}</b>
-                    <small>{T("Komisyon","Commission","Комиссия")} {money(b.commission)}</small>
+                    <small>
+                      {T('Komisyon', 'Commission', 'Комиссия')} {money(b.commission)}
+                    </small>
                   </div>
                   <div class="row wrap">
                     {b.state === 'pending' && Date.parse(b.departure) > Date.now() && (
                       <button class="primary" onClick={() => confirm(b, 'confirmed')}>
-                        {T('Onayla','Confirm','Подтвердить')}
+                        {T('Onayla', 'Confirm', 'Подтвердить')}
                       </button>
                     )}
                     {b.state === 'confirmed' &&
                       Date.parse(b.departure) + (owned.find((t) => t.id === b.tour)?.minutes || 0) * 60000 <=
                         Date.now() && (
                         <button class="primary" onClick={() => confirm(b, 'completed')}>
-                          {T('Tamamla','Complete','Завершить')}
+                          {T('Tamamla', 'Complete', 'Завершить')}
                         </button>
                       )}
                     {['confirmed', 'pending'].includes(b.state) && (
                       <button class="soft" onClick={() => confirm(b, 'rejected')}>
-                        {T('İptal et','Cancel','Отменить')}
+                        {T('İptal et', 'Cancel', 'Отменить')}
                       </button>
                     )}
                   </div>
@@ -309,7 +490,15 @@ export function Business() {
             </div>
           ) : (
             <>
-              {!owned.length && <p>{T('İlk ilanını ekleyerek başla.','Add your first listing.','Добавьте первое предложение.')}</p>}
+              {!owned.length && (
+                <p>
+                  {T(
+                    'İlk ilanını ekleyerek başla.',
+                    'Add your first listing.',
+                    'Добавьте первое предложение.',
+                  )}
+                </p>
+              )}
               {owned.map((t) => (
                 <section class="panel stack" key={t.id}>
                   <div class="compact">
@@ -317,7 +506,10 @@ export function Business() {
                     <div>
                       <h3>{t.title}</h3>
                       <p>
-                        {t.port} · {t.published ? T('Yayında','Published','Опубликовано') : T('Gizli','Hidden','Скрыто')}
+                        {t.port} ·{' '}
+                        {t.published
+                          ? T('Yayında', 'Published', 'Опубликовано')
+                          : T('Gizli', 'Hidden', 'Скрыто')}
                       </p>
                     </div>
                   </div>
@@ -330,7 +522,7 @@ export function Business() {
                       }}
                     >
                       <Plus />
-                      {T('Seans','Time slot','Сеанс')}
+                      {T('Seans', 'Time slot', 'Сеанс')}
                     </button>
                     <button
                       class="soft"
@@ -343,7 +535,7 @@ export function Business() {
                       }
                     >
                       {t.published ? <EyeOff /> : <Eye />}
-                      {t.published ? T('Gizle','Hide','Скрыть') : T('Yayımla','Publish','Опубликовать')}
+                      {t.published ? T('Gizle', 'Hide', 'Скрыть') : T('Yayımla', 'Publish', 'Опубликовать')}
                     </button>
                     {['boat', 'dive', 'fish'].includes(t.kind) && t.published && (
                       <button
@@ -361,18 +553,23 @@ export function Business() {
                         }}
                       >
                         <LocateFixed />
-                        {S.shareId === t.id || t.gps ? T('Konumu durdur','Stop sharing','Не делиться') : T('Canlı konum','Live position','Геолокация')}
+                        {S.shareId === t.id || t.gps
+                          ? T('Konumu durdur', 'Stop sharing', 'Не делиться')
+                          : T('Canlı konum', 'Live position', 'Геолокация')}
                       </button>
                     )}
                   </div>
                   <details>
-                    <summary>{T('Seanslar ·','Slots ·','Сеансы ·')} {t.slots.length}</summary>
+                    <summary>
+                      {T('Seanslar ·', 'Slots ·', 'Сеансы ·')} {t.slots.length}
+                    </summary>
                     {t.slots.map((s) => (
                       <div class="between slotline" key={s.id}>
                         <div>
                           <b>{when(s.departure)}</b>
                           <p>
-                            {money(s.price)} · {s.taken}/{s.capacity} {T('dolu','booked','занято')} · {s.opened ? T('Açık','Open','Открыто') : T('Kapalı','Closed','Закрыто')}
+                            {money(s.price)} · {s.taken}/{s.capacity} {T('dolu', 'booked', 'занято')} ·{' '}
+                            {s.opened ? T('Açık', 'Open', 'Открыто') : T('Kapalı', 'Closed', 'Закрыто')}
                           </p>
                         </div>
                         <button
@@ -382,7 +579,7 @@ export function Business() {
                             sheet('slot')
                           }}
                         >
-                          {T('Düzenle','Edit','Изменить')} <ChevronRight />
+                          {T('Düzenle', 'Edit', 'Изменить')} <ChevronRight />
                         </button>
                       </div>
                     ))}
@@ -391,19 +588,25 @@ export function Business() {
               ))}
             </>
           )}
-          <button class="link" onClick={openSupport}>{T('Reklam ve öne çıkarma talebi','Request promotion','Запросить продвижение')} <ArrowRight /></button>
+          <button class="link" onClick={openSupport}>
+            {T('Reklam ve öne çıkarma talebi', 'Request promotion', 'Запросить продвижение')} <ArrowRight />
+          </button>
         </>
       )}
-      <SupportButton/>
+      <SupportButton />
     </div>
   )
 }
 export function GPS() {
   return (
-    <Dialog label={T('Canlı konum','Live position','Геолокация')}>
+    <Dialog label={T('Canlı konum', 'Live position', 'Геолокация')}>
       <div class="pad stack">
         <p>
-          {T('Bu telefonun konumu herkese görünür. Yalnızca teknedeyken başlat. Uygulama açıkken 45 saniyede bir güncellenir. Güncelleme kesilirse 150 saniye içinde gizlenir.','Location is public. Start only on the boat. Updates every 45 seconds while open and disappears after 150 seconds without an update.','Геолокация видна всем. Включайте только на судне. Обновляется каждые 45 секунд в приложении и скрывается через 150 секунд без обновлений.')}
+          {T(
+            'Bu telefonun konumu herkese görünür. Yalnızca teknedeyken başlat. Uygulama açıkken 45 saniyede bir güncellenir. Güncelleme kesilirse 150 saniye içinde gizlenir.',
+            'Location is public. Start only on the boat. Updates every 45 seconds while open and disappears after 150 seconds without an update.',
+            'Геолокация видна всем. Включайте только на судне. Обновляется каждые 45 секунд в приложении и скрывается через 150 секунд без обновлений.',
+          )}
         </p>
         <button
           class="primary"
@@ -416,7 +619,7 @@ export function GPS() {
             })
           }
         >
-          {T('Konumumu paylaş','Share my location','Поделиться')}
+          {T('Konumumu paylaş', 'Share my location', 'Поделиться')}
         </button>
       </div>
     </Dialog>
@@ -458,14 +661,20 @@ export function Create() {
     })
   }
   return (
-    <Dialog label={editing ? T('Seans ekle','Add slots','Добавить сеансы') : T('Yeni ilan','New listing','Новое предложение')}>
+    <Dialog
+      label={
+        editing
+          ? T('Seans ekle', 'Add slots', 'Добавить сеансы')
+          : T('Yeni ilan', 'New listing', 'Новое предложение')
+      }
+    >
       <form onSubmit={submit} class="pad stack">
         {editing ? (
           <h3>{editing.title}</h3>
         ) : (
           <>
             <label>
-              {T('Kategori','Category','Категория')}
+              {T('Kategori', 'Category', 'Категория')}
               <select value={kind} onChange={(e) => choose(e.target.value)}>
                 {Object.entries(categories())
                   .slice(1)
@@ -475,17 +684,21 @@ export function Create() {
               </select>
             </label>
             <label>
-              {T('İlan başlığı','Listing title','Заголовок')}
+              {T('İlan başlığı', 'Listing title', 'Заголовок')}
               <input
                 name="title"
                 required
                 minLength="3"
                 maxLength="90"
-                placeholder={T('Örn. Suluada tekne turu','E.g. Suluada boat tour','Например, круиз на Сулуаду')}
+                placeholder={T(
+                  'Örn. Suluada tekne turu',
+                  'E.g. Suluada boat tour',
+                  'Например, круиз на Сулуаду',
+                )}
               />
             </label>
             <label>
-              {T('Kalkış / buluşma bölgesi','Departure / meeting point','Место отправления')}
+              {T('Kalkış / buluşma bölgesi', 'Departure / meeting point', 'Место отправления')}
               <input
                 list="ports"
                 name="port"
@@ -503,10 +716,16 @@ export function Create() {
                 ))}
               </datalist>
             </label>
-            <p>{T('Buluşma noktasını haritaya dokunarak işaretle.','Tap the meeting point on the map.','Укажите место встречи на карте.')}</p>
+            <p>
+              {T(
+                'Buluşma noktasını haritaya dokunarak işaretle.',
+                'Tap the meeting point on the map.',
+                'Укажите место встречи на карте.',
+              )}
+            </p>
             <SeaMap point={point} change={setPoint} />
             <div class="two">
-              {[T('Enlem','Latitude','Широта'), T('Boylam','Longitude','Долгота')].map((l, i) => (
+              {[T('Enlem', 'Latitude', 'Широта'), T('Boylam', 'Longitude', 'Долгота')].map((l, i) => (
                 <label>
                   {l}
                   <input
@@ -523,10 +742,14 @@ export function Create() {
             </div>
             <label class="agree">
               <input type="checkbox" required />
-              {T('Buluşma konumunu doğruladım.','I verified the meeting point.','Место встречи подтверждено.')}
+              {T(
+                'Buluşma konumunu doğruladım.',
+                'I verified the meeting point.',
+                'Место встречи подтверждено.',
+              )}
             </label>
             <label>
-              {T('Rota / hizmet içeriği','Route / service','Маршрут или услуга')}
+              {T('Rota / hizmet içeriği', 'Route / service', 'Маршрут или услуга')}
               <input
                 name="route"
                 required
@@ -536,35 +759,39 @@ export function Create() {
               />
             </label>
             <label>
-              {T('Ayrıntılar','Details','Описание')}
+              {T('Ayrıntılar', 'Details', 'Описание')}
               <textarea
                 name="info"
                 maxLength="2400"
                 required
-                placeholder={T('Program, koşullar ve yanınızda getirmeniz gerekenler','Itinerary, terms and what to bring','Программа, условия и что взять с собой')}
+                placeholder={T(
+                  'Program, koşullar ve yanınızda getirmeniz gerekenler',
+                  'Itinerary, terms and what to bring',
+                  'Программа, условия и что взять с собой',
+                )}
               />
             </label>
             <div class="two">
               <label>
-                {T('Süre (dakika)','Duration (minutes)','Время (минуты)')}
+                {T('Süre (dakika)', 'Duration (minutes)', 'Время (минуты)')}
                 <input type="number" name="minutes" min="10" max="10080" required />
               </label>
               <label>
-                {T('Diller','Languages','Языки')}
+                {T('Diller', 'Languages', 'Языки')}
                 <input name="lang" defaultValue="TR" maxLength="55" required />
               </label>
             </div>
-            <h4>{T('Özellikler','Features','Особенности')}</h4>
+            <h4>{T('Özellikler', 'Features', 'Особенности')}</h4>
             <Pills items={perks()} selected={features} onChange={set} />
             {features.includes('transfer') && (
               <label>
-                {T('Birim başına otel transferi (₺)','Hotel pickup per unit (₺)','Трансфер за единицу (₺)')}
+                {T('Birim başına otel transferi (₺)', 'Hotel pickup per unit (₺)', 'Трансфер за единицу (₺)')}
                 <input type="number" name="transfer" min="0" max="200000" defaultValue="0" required />
               </label>
             )}
             <label>
               <ImagePlus />
-              {T('Fotoğraflar · 1–5 adet','Photos · 1–5 files','Фото · 1–5 файлов')}
+              {T('Fotoğraflar · 1–5 adet', 'Photos · 1–5 files', 'Фото · 1–5 файлов')}
               <input
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
@@ -574,41 +801,58 @@ export function Create() {
                 onChange={(e) => setImages(Array.from(e.target.files).map((f) => f.name))}
               />
             </label>
-            <small>{images.join(', ') || T('JPG, PNG veya WebP · en fazla 12 MB / dosya','JPG, PNG or WebP · up to 12 MB each','JPG, PNG или WebP · до 12 МБ')}</small>
+            <small>
+              {images.join(', ') ||
+                T(
+                  'JPG, PNG veya WebP · en fazla 12 MB / dosya',
+                  'JPG, PNG or WebP · up to 12 MB each',
+                  'JPG, PNG или WebP · до 12 МБ',
+                )}
+            </small>
           </>
         )}
         <div class="two">
           <label>
-            {T('İlk tarih','Start date','Первая дата')}
+            {T('İlk tarih', 'Start date', 'Первая дата')}
             <input type="date" name="from" min={day()} defaultValue={advance(day(), 1)} required />
           </label>
           <label>
-            {T('Gün sayısı','Number of days','Число дней')}
+            {T('Gün sayısı', 'Number of days', 'Число дней')}
             <input name="days" type="number" min="1" max="120" defaultValue="1" required />
           </label>
         </div>
         <label>
-          {T('Başlama saatleri · Türkiye saati','Start times in Türkiye','Начало по времени Турции')}
+          {T('Başlama saatleri · Türkiye saati', 'Start times in Türkiye', 'Начало по времени Турции')}
           <input name="times" defaultValue="09:00" placeholder="09:00, 14:00" required />
         </label>
-        <small>{T('Virgülle birden çok saat girebilirsin. En fazla 120 seans. Geçmiş saatler atlanır.','Separate times with commas. Up to 120 slots. Past times are skipped.','Укажите время через запятую. До 120 сеансов. Прошедшие сеансы пропускаются.')}</small>
+        <small>
+          {T(
+            'Virgülle birden çok saat girebilirsin. En fazla 120 seans. Geçmiş saatler atlanır.',
+            'Separate times with commas. Up to 120 slots. Past times are skipped.',
+            'Укажите время через запятую. До 120 сеансов. Прошедшие сеансы пропускаются.',
+          )}
+        </small>
         <div class="two">
           <label>
             {(editing?.kind || kind) === 'hotel'
-              ? T('Oda / gece','Room / night','Номер за ночь')
+              ? T('Oda / gece', 'Room / night', 'Номер за ночь')
               : (editing?.kind || kind) === 'vip'
-                ? T('Araç','Car','Автомобиль')
-                : T('Kişi','Guest','Гость')}{' '}
-            {T('fiyatı (₺)','price (₺)','цена (₺)')}
+                ? T('Araç', 'Car', 'Автомобиль')
+                : T('Kişi', 'Guest', 'Гость')}{' '}
+            {T('fiyatı (₺)', 'price (₺)', 'цена (₺)')}
             <input name="price" type="number" required min="1" max="2000000" />
           </label>
           <label>
-            {T('Kapasite / seans','Capacity per slot','Мест за сеанс')}
+            {T('Kapasite / seans', 'Capacity per slot', 'Мест за сеанс')}
             <input name="capacity" type="number" required min="1" max="1000" />
           </label>
         </div>
         <button class="primary" disabled={S.busy}>
-          {S.busy ? T('Kaydediliyor…','Saving…','Сохранение…') : editing ? T('Seansları ekle','Add slots','Добавить сеансы') : T('Yayımla','Publish','Опубликовать')}
+          {S.busy
+            ? T('Kaydediliyor…', 'Saving…', 'Сохранение…')
+            : editing
+              ? T('Seansları ekle', 'Add slots', 'Добавить сеансы')
+              : T('Yayımla', 'Publish', 'Опубликовать')}
         </button>
       </form>
     </Dialog>
@@ -617,7 +861,7 @@ export function Create() {
 export function Slot() {
   let s = S.editSlot
   return (
-    <Dialog label={T('Seansı düzenle','Edit time slot','Изменить сеанс')}>
+    <Dialog label={T('Seansı düzenle', 'Edit time slot', 'Изменить сеанс')}>
       <form
         class="pad stack"
         onSubmit={(e) => {
@@ -632,13 +876,20 @@ export function Slot() {
         }}
       >
         <h3>{when(s.departure)}</h3>
-        <p>{s.taken} {T('yer ayrılmış. Değişiklikler mevcut taleplerin tutarını etkilemez.','places reserved. Existing booking prices stay unchanged.','забронировано. Цены прежних заявок не меняются.')}</p>
+        <p>
+          {s.taken}{' '}
+          {T(
+            'yer ayrılmış. Değişiklikler mevcut taleplerin tutarını etkilemez.',
+            'places reserved. Existing booking prices stay unchanged.',
+            'забронировано. Цены прежних заявок не меняются.',
+          )}
+        </p>
         <label>
-          {T('Fiyat (₺)','Price (₺)','Цена (₺)')}
+          {T('Fiyat (₺)', 'Price (₺)', 'Цена (₺)')}
           <input name="price" type="number" required min="1" max="2000000" defaultValue={s.price} />
         </label>
         <label>
-          {T('Kapasite','Capacity','Вместимость')}
+          {T('Kapasite', 'Capacity', 'Вместимость')}
           <input
             name="capacity"
             type="number"
@@ -650,10 +901,10 @@ export function Slot() {
         </label>
         <label class="agree">
           <input type="checkbox" name="opened" defaultChecked={s.opened} />
-          {T('Yeni taleplere açık','Accept new bookings','Принимать заявки')}
+          {T('Yeni taleplere açık', 'Accept new bookings', 'Принимать заявки')}
         </label>
         <button class="primary" disabled={S.busy}>
-          {T('Güncelle','Update','Обновить')}
+          {T('Güncelle', 'Update', 'Обновить')}
         </button>
       </form>
     </Dialog>
